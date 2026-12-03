@@ -3,144 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff4f7">
-  <meta name="description" content="A little birthday story from Bubu to Dudu. Made with love, for My Hubby.">
-  <title>For My Hubby · A Bubu & Dudu Story</title>
+  <meta name="theme-color" content="#0b1530">
+  <meta name="description" content="A little birthday surprise, made with love from Bubu to Dudu.">
+  <title>A Birthday Surprise for Dudu ♡</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Bubu and Dudu home"><span class="brand-heart">♡</span> BUBU <span class="brand-and">&</span> DUDU</a>
-    <div class="top-actions">
-      <button class="icon-button" id="musicButton" aria-label="Open music player" title="Our song">♫</button>
-      <button class="icon-button" id="soundToggle" aria-label="Toggle sound effects" title="Sound effects">♪</button>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell" id="appShell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Bubu and Dudu birthday surprise home"><span class="brand-mark">B<span>♡</span>D</span><span class="brand-caption">a little surprise</span></a>
+      <button class="music-trigger" id="musicTrigger" aria-expanded="false" aria-controls="musicDrawer" type="button"><span class="music-icon" aria-hidden="true">♫</span><span>Our song</span></button>
+    </header>
+
+    <div class="progress-area" aria-label="Surprise progress">
+      <div class="progress-hearts" id="progressHearts">
+        <span class="progress-heart active" aria-hidden="true">♥</span><span class="progress-heart" aria-hidden="true">♥</span><span class="progress-heart" aria-hidden="true">♥</span><span class="progress-heart" aria-hidden="true">♥</span><span class="progress-heart" aria-hidden="true">♥</span><span class="progress-heart" aria-hidden="true">♥</span>
+      </div>
+      <span class="step-count" id="stepCount">01 / 06</span>
     </div>
-  </header>
 
-  <main id="top">
-    <section class="screen active welcome" data-screen="0" aria-label="Welcome">
-      <div class="welcome-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>✦</i><i>♡</i></div>
-      <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
-      <div class="hero-art">
-        <img src="assets/bubu-dudu-cover.png" alt="Bubu and Dudu cuddling" class="couple-art hero-couple">
-        <span class="floating-heart h-one">♡</span><span class="floating-heart h-two">♥</span><span class="floating-heart h-three">♡</span>
-      </div>
-      <p class="script-note">A story made with love, just for you</p>
-      <h1>Hey, My <em>Hubby!</em></h1>
-      <p class="lead">Your Bubu made a tiny little world for you.<br>Come in, birthday boy. ♡</p>
-      <button class="primary-button" id="startButton">Open your surprise <span>♡</span></button>
-      <p class="tiny-note">Best enjoyed with a little time and a lot of love.</p>
-    </section>
+    <div class="stage" id="top">
+      <!-- 1. Welcome -->
+      <section class="screen active" data-step="0" aria-labelledby="welcomeTitle">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> MADE WITH LOVE, FROM BUBU</div>
+        <h1 id="welcomeTitle">A little birthday<br>surprise for <em>my Dudu.</em></h1>
+        <p class="intro-copy">A tiny space, made just to celebrate you. Ready, birthday boy?</p>
+        <div class="hero-art-wrap">
+          <span class="floating-heart heart-a" aria-hidden="true">♥</span>
+          <span class="floating-heart heart-b" aria-hidden="true">♡</span>
+          <span class="sparkle sparkle-a" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-b" aria-hidden="true">✧</span>
+          <img class="couple-art hero-art" src="assets/bubu-dudu-hug.webp" alt="Bubu, the white panda, hugging Dudu, the brown bear">
+        </div>
+        <button class="primary-button" data-next type="button">Open your surprise <span aria-hidden="true">♡</span></button>
+        <p class="micro-note">P.S. This little corner of the internet is only for you.</p>
+      </section>
 
-    <section class="screen story-screen" data-screen="1" aria-label="Our story">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>01</b> / 13</span><span class="chapter-tag">THE BEGINNING</span></div>
-      <div class="story-art art-swipe">
-        <div class="phone-card"><div class="phone-notch"></div><div class="profile-photo"><img src="assets/bubu-dudu-first-meet.png" alt="Bubu and Dudu" /></div><div class="profile-name">Dudu <span>♡</span></div><div class="profile-line">A boy from Tulungagung</div><div class="profile-pills"><i>kind</i><i>patient</i><i>favorite person?</i></div><div class="swipe-stamp" id="swipeStamp">IT'S A MATCH!</div></div>
-        <div class="side-bubu">🐻‍❄️</div>
-        <div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">♡</div>
-      </div>
-      <div class="story-copy"><p class="eyebrow">ONCE UPON A SWIPE...</p><h2>It all started<br>with a little <em>swipe.</em></h2><p>Bubu was perfectly happy with her quiet little life. She wasn't looking for love, and dating apps were definitely not on her to-do list.</p><p>But two mischievous coworkers, Ce Shin and Ce Dep, had other plans. First Tinder, then Bumble. They even did the swiping for her!</p><p>And somewhere between all those profiles, one little match would change everything.</p></div>
-      <button class="secondary-button mini-action" id="swipeButton">Swipe to see what happens <span>→</span></button>
-    </section>
+      <!-- 2. Make a wish -->
+      <section class="screen" data-step="1" aria-labelledby="wishTitle" hidden>
+        <div class="eyebrow">A WISH JUST FOR YOU</div>
+        <h2 id="wishTitle">Make a <em>wish!</em></h2>
+        <p class="section-copy">Close your eyes for a second, make a wish, then tap the candles.</p>
+        <div class="wish-scene">
+          <div class="wish-moon" aria-hidden="true"></div>
+          <div class="cake-stand" aria-hidden="true">
+            <div class="cake-candles">
+              <span class="candle"><i class="flame"></i></span>
+              <span class="candle"><i class="flame"></i></span>
+              <span class="candle"><i class="flame"></i></span>
+            </div>
+            <div class="cake-top"><span class="berry berry-one"></span><span class="berry berry-two"></span><span class="berry berry-three"></span></div>
+            <div class="cake-icing"></div>
+            <div class="cake-body"><span class="cake-face">♡</span></div>
+            <div class="cake-plate"></div>
+          </div>
+          <div class="wish-character"><img src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu cheering for the birthday wish"></div>
+          <span class="scene-sparkle scene-sparkle-one" aria-hidden="true">✦</span>
+          <span class="scene-sparkle scene-sparkle-two" aria-hidden="true">✧</span>
+        </div>
+        <button class="primary-button candle-button" id="blowButton" type="button">Blow the candles <span aria-hidden="true">✧</span></button>
+        <p class="micro-note" id="wishMessage" aria-live="polite">Make it a good one, Dudu.</p>
+      </section>
 
-    <section class="screen story-screen" data-screen="2" aria-label="The boy who did not give up">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>02</b> / 13</span><span class="chapter-tag">THE PATIENT BOY</span></div>
-      <div class="story-art art-chat"><div class="chat-window"><div class="chat-head"><span class="online-dot"></span> Dudu <small>online (probably waiting)</small></div><div class="chat-bubbles" id="chatBubbles"><div class="bubble them">Hey, how was your day? ☺</div><div class="bubble me">Sorry, just saw this! Work was busy haha</div><div class="bubble them">No worries. Tell me about it ♡</div></div><div class="typing">Dudu is typing<span>•••</span></div></div><div class="chat-heart">♡</div></div>
-      <div class="story-copy"><p class="eyebrow">THE BOY WHO DIDN'T GIVE UP</p><h2>A slow texter<br>& a very <em>patient boy.</em></h2><p>Bubu wasn't exactly the fastest texter. Work got busy, her phone stayed untouched, and most matches quietly disappeared.</p><p>But Dudu kept replying. One conversation became Instagram DMs, then phone calls, then long talks about everything and nothing.</p><p>Somewhere in those calls, Bubu started falling for a boy she hadn't even met yet.</p></div>
-      <button class="secondary-button mini-action" id="callButton">Turn our chat into a call <span>♡</span></button>
-    </section>
+      <!-- 3. Four reasons -->
+      <section class="screen" data-step="2" aria-labelledby="reasonsTitle" hidden>
+        <div class="eyebrow">A FEW THINGS I TREASURE</div>
+        <h2 id="reasonsTitle">Four reasons<br><em>I'm grateful for you.</em></h2>
+        <p class="section-copy">Tap each little balloon. There's a reason inside.</p>
+        <div class="balloon-grid" id="balloonGrid">
+          <button class="balloon balloon-pink" data-reason="heart" type="button"><span class="balloon-symbol">♡</span><span>Your heart</span></button>
+          <button class="balloon balloon-gold" data-reason="patience" type="button"><span class="balloon-symbol">✿</span><span>Your patience</span></button>
+          <button class="balloon balloon-blue" data-reason="support" type="button"><span class="balloon-symbol">✧</span><span>Your support</span></button>
+          <button class="balloon balloon-lilac" data-reason="faith" type="button"><span class="balloon-symbol">＋</span><span>Our faith</span></button>
+        </div>
+        <div class="reason-card" id="reasonCard" aria-live="polite" hidden>
+          <span class="reason-card-icon" id="reasonIcon">♡</span>
+          <p class="reason-card-title" id="reasonTitle">Your heart</p>
+          <p class="reason-card-copy" id="reasonCopy"></p>
+          <button class="text-button" id="closeReason" type="button">Choose another balloon</button>
+        </div>
+        <div class="mini-couple"><img src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu together"></div>
+      </section>
 
-    <section class="screen story-screen" data-screen="3" aria-label="Our first hello">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>03</b> / 13</span><span class="chapter-tag">OUR FIRST HELLO</span></div>
-      <div class="story-art art-mall"><div class="mall-sign">PAKUWON<br><small>MALL</small></div><div class="mall-floor"><img src="assets/bubu-dudu-first-meet.png" alt="Bubu and Dudu meeting" /></div><span class="mall-star">✧</span><span class="mall-heart">♡</span></div>
-      <div class="story-copy"><p class="eyebrow">ONE WEEKDAY NIGHT</p><h2>Our first<br><em>hello.</em></h2><p>The first plan was cancelled because Dudu suddenly got sick. A few days later, he happened to be in Surabaya for a funeral and decided to make a detour just to see Bubu.</p><p>It was a workday, so Bubu could only meet him at night. Dudu didn't mind waiting.</p><p>They had dinner at Pakuwon Mall, walked around, talked and stayed until the mall closed. One ordinary night became a very special first memory.</p></div>
-      <div class="quote-card">“It was supposed to be just a first meeting.<br>It became the beginning of us.”</div>
-    </section>
+      <!-- 4. Letter -->
+      <section class="screen" data-step="3" aria-labelledby="letterTitle" hidden>
+        <div class="eyebrow">SOMETHING FROM MY HEART</div>
+        <h2 id="letterTitle">A letter<br><em>from Bubu.</em></h2>
+        <p class="section-copy">I saved a few words for you. Tap the envelope to open it.</p>
+        <button class="envelope-button" id="openLetter" type="button" aria-haspopup="dialog" aria-controls="letterDialog">
+          <span class="envelope-back"></span>
+          <span class="letter-peek"><span class="letter-peek-line"></span><span class="letter-peek-line short"></span><span class="letter-peek-heart">♡</span></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-seal">B<span>♡</span>D</span>
+        </button>
+        <p class="micro-note">A little letter, with a lot of love.</p>
+        <dialog class="letter-dialog" id="letterDialog" aria-labelledby="dialogTitle">
+          <div class="letter-paper">
+            <button class="dialog-close" id="closeLetter" type="button" aria-label="Close letter">×</button>
+            <p class="letter-kicker">A LETTER FROM YOUR BUBU</p>
+            <h3 id="dialogTitle">My dearest Dudu,</h3>
+            <p>Happy birthday, my love. ♡</p>
+            <p>Thank you for your patience, for the way you care, and for making even ordinary days feel special. I’m grateful for the life we are preparing to build together.</p>
+            <p>May God guide your steps, protect your heart, and fill this new year with strength, good health, and joy. I hope you never forget how loved and appreciated you are.</p>
+            <p>I’m looking forward to all the little everyday moments still waiting for us.</p>
+            <p class="letter-sign">I love you, always.<br><em>Your Bubu ♡</em></p>
+          </div>
+        </dialog>
+      </section>
 
-    <section class="screen story-screen" data-screen="4" aria-label="Getting closer">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>04</b> / 13</span><span class="chapter-tag">TWO LITTLE WORLDS</span></div>
-      <div class="story-art art-family"><img src="assets/bubu-dudu-together.png" alt="Bubu and Dudu together"/><div class="family-note note-left">more visits</div><div class="family-note note-right">warm welcomes</div><div class="mini-hearts">♡ ♡ ♡</div></div>
-      <div class="story-copy"><p class="eyebrow">GETTING CLOSER, ONE VISIT AT A TIME</p><h2>Two cities,<br>one growing <em>love.</em></h2><p>More calls, more video calls, more visits and more little adventures. Dudu came to Surabaya more often and slowly introduced Bubu to his world.</p><p>She got to meet his mom and his younger sibling. His family welcomed her so warmly, and Bubu began to feel at home in a place that used to be new to her.</p><p>It wasn't just two people getting closer. It was two little worlds making room for each other.</p></div>
-    </section>
+      <!-- 5. Next chapter -->
+      <section class="screen" data-step="4" aria-labelledby="nextChapterTitle" hidden>
+        <div class="eyebrow">ONE MORE BEAUTIFUL BEGINNING</div>
+        <h2 id="nextChapterTitle">Our next <em>chapter.</em></h2>
+        <p class="section-copy">This birthday feels extra special. We're getting closer to forever.</p>
+        <div class="future-art"><img src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu, looking forward to their next chapter"><span class="future-heart" aria-hidden="true">♡</span></div>
+        <div class="date-card">
+          <span class="date-label">THE DAY WE SAY “I DO”</span>
+          <strong>30 January 2027</strong>
+          <span class="date-caption">#ASTogether</span>
+        </div>
+        <div class="countdown" aria-label="Countdown to the wedding">
+          <div><strong id="days">--</strong><span>days</span></div>
+          <div><strong id="hours">--</strong><span>hours</span></div>
+          <div><strong id="minutes">--</strong><span>minutes</span></div>
+          <div><strong id="seconds">--</strong><span>seconds</span></div>
+        </div>
+        <p class="micro-note">One more birthday as fiancés. Then, a lifetime as husband and wife.</p>
+      </section>
 
-    <section class="screen story-screen" data-screen="5" aria-label="Mentor's blessing">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>05</b> / 13</span><span class="chapter-tag">THE OFFICIAL YES</span></div>
-      <div class="story-art art-movie"><div class="ticket"><span>ONE SPECIAL NIGHT</span><b>Zootopia 2</b><small>06 DECEMBER 2025</small><i>♡ ADMIT TWO ♡</i></div><div class="movie-stars">✦　♡　✧</div></div>
-      <div class="story-copy"><p class="eyebrow">THE BOY HAD TO MEET THE MENTOR FIRST!</p><h2>Bubu had<br>one little <em>condition.</em></h2><p>Dudu had asked Bubu to be his girlfriend, but Bubu wanted to take things carefully. She asked him to meet her mentor and get their blessing first.</p><p>On December 6, 2025, one day before Dudu's birthday, he came to Surabaya and met the mentor. The support and happiness were so encouraging.</p><p>That night, they watched Zootopia 2. After the movie, Dudu asked again. This time, Bubu said YES!</p></div>
-      <div class="date-stamp">06 · 12 · 2025 <span>the day we became US</span></div>
-    </section>
+      <!-- 6. Finale -->
+      <section class="screen finale" data-step="5" aria-labelledby="finalTitle" hidden>
+        <div class="final-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>♡</i><i>✧</i></div>
+        <div class="eyebrow">TODAY IS ALL ABOUT YOU</div>
+        <h2 id="finalTitle">Happy birthday,<br><em>my Dudu!</em></h2>
+        <p class="section-copy">Thank you for being you, for loving me, and for choosing this life with me.</p>
+        <div class="final-art-wrap"><img class="couple-art final-art" src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu hugging with love"></div>
+        <div class="final-note"><span>May God bless the year ahead</span><span>and every chapter after it.</span></div>
+        <p class="final-sign">With all my love, <strong>Bubu ♡</strong></p>
+        <button class="primary-button replay-button" id="replayButton" type="button">Replay the surprise <span aria-hidden="true">↻</span></button>
+      </section>
+    </div>
 
-    <section class="screen story-screen" data-screen="6" aria-label="First birthday and new year">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>06</b> / 13</span><span class="chapter-tag">A NEW YEAR TOGETHER</span></div>
-      <div class="story-art art-newyear"><div class="firework f-one">✺</div><div class="firework f-two">✧</div><div class="hotel-card"><img src="assets/bubu-dudu-birthday.png" alt="Bubu and Dudu celebrating"/><span>OUR FIRST NEW YEAR</span></div><div class="firework f-three">✦</div></div>
-      <div class="story-copy"><p class="eyebrow">DECEMBER 7, 2025 & NEW YEAR</p><h2>His birthday,<br>our first <em>celebration.</em></h2><p>On December 7, Bubu celebrated Dudu's birthday with his family in Surabaya. Then came an invitation to Tulungagung for the New Year holiday.</p><p>For the first time, Bubu travelled to Tulungagung by herself, stayed at the hotel where Dudu worked, and celebrated New Year with his family.</p><p>A new city, a new experience, and a new set of memories. What a lovely way to begin their first year together.</p></div>
-    </section>
+    <nav class="bottom-nav" id="bottomNav" aria-label="Surprise navigation">
+      <button class="nav-arrow" id="previousButton" type="button" aria-label="Previous screen" disabled>←</button>
+      <span class="nav-hint" id="navHint">YOUR LITTLE SURPRISE</span>
+      <button class="nav-arrow next-arrow" id="nextButton" type="button" aria-label="Next screen">→</button>
+    </nav>
 
-    <section class="screen story-screen" data-screen="7" aria-label="The girl who did not like travelling">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>07</b> / 13</span><span class="chapter-tag">GOING THE EXTRA MILE</span></div>
-      <div class="story-art art-bus"><div class="road"></div><div class="bus"><div class="bus-window"><img src="assets/bubu-dudu-sunset.png" alt="Bubu and Dudu together"/></div><div class="bus-label">S U R A B A Y A ↔ T U L U N G A G U N G</div><div class="bus-wheel wheel-one"></div><div class="bus-wheel wheel-two"></div></div><span class="road-heart">♡</span></div>
-      <div class="story-copy"><p class="eyebrow">THE GIRL WHO DIDN'T LIKE TRAVELLING</p><h2>Love makes you<br>go the extra <em>mile.</em></h2><p>Bubu loves staying at home. Travelling can feel like a whole project: packing, waiting, traffic and all the little hassles.</p><p>But for Dudu, she travelled between Surabaya and Tulungagung again and again. Three to four hours, sometimes standing on a crowded bus, just to spend time together.</p><p>Turns out, the best destination was never a place. It was the person waiting at the other end.</p></div>
-    </section>
+    <aside class="music-drawer" id="musicDrawer" aria-hidden="true">
+      <button class="drawer-close" id="closeMusic" type="button" aria-label="Close music player">×</button>
+      <div class="music-cover"><span>♫</span></div>
+      <div class="music-copy"><p class="eyebrow">OUR LITTLE SOUNDTRACK</p><strong>When God Made You</strong><span>NewSong feat. Natalie Grant</span></div>
+      <iframe title="When God Made You by NewSong featuring Natalie Grant on Spotify" src="https://open.spotify.com/embed/track/11lCU8iQnVBmOGT0TJ6Txo?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </aside>
 
-    <section class="screen story-screen" data-screen="8" aria-label="Little things big memories">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>08</b> / 13</span><span class="chapter-tag">OUR KIND OF HAPPY</span></div>
-      <div class="story-art art-little-things"><div class="memory-tile tile-one">🎬<small>movie nights</small></div><div class="memory-tile tile-two">📸<small>photobooth!</small></div><div class="memory-tile tile-three">🧴<small>face-mask dates</small></div><div class="memory-tile tile-four">🎮<small>game time</small></div><div class="memory-tile tile-five">🍜<small>food dates</small></div><img src="assets/bubu-dudu-together.png" alt="Bubu and Dudu spending time together" class="little-couple"/></div>
-      <div class="story-copy"><p class="eyebrow">LITTLE THINGS, BIG MEMORIES</p><h2>Our kind of<br><em>happily ever after.</em></h2><p>Movie dates, Netflix nights, long conversations, good food, little walks, face masks, games and lots of photobooth pictures because Bubu simply cannot pass one without stopping!</p><p>Nothing extravagant. Just two people enjoying the comfort of being together.</p><p>These ordinary little moments became some of Bubu's favorite parts of loving Dudu.</p></div>
-      <div class="photo-grid" aria-label="Bubu and Dudu's photo memories">
-        <figure class="photo-slot"><img src="assets/photos/memory-01.jpg" alt="A favorite memory of Bubu and Dudu"><span class="photo-placeholder">OUR FIRST FAVORITE PHOTO</span><figcaption>one of our little moments</figcaption></figure>
-        <figure class="photo-slot"><img src="assets/photos/memory-02.jpg" alt="A favorite date of Bubu and Dudu"><span class="photo-placeholder">A LITTLE DATE</span><figcaption>just us, being us</figcaption></figure>
-        <figure class="photo-slot"><img src="assets/photos/memory-03.jpg" alt="A photobooth memory of Bubu and Dudu"><span class="photo-placeholder">PHOTOBOOTH MEMORIES</span><figcaption>one more picture, please!</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="screen story-screen" data-screen="9" aria-label="Faith at the center">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>09</b> / 13</span><span class="chapter-tag">OUR FOUNDATION</span></div>
-      <div class="story-art art-faith"><div class="sun-glow"></div><div class="church-window"><div class="window-cross">†</div><img src="assets/bubu-dudu-sunset.png" alt="Bubu and Dudu together"/></div><span class="faith-flower flower-left">✿</span><span class="faith-flower flower-right">✿</span></div>
-      <div class="story-copy"><p class="eyebrow">A LOVE BUILT WITH GOD AT THE CENTER</p><h2>Growing in love<br>and growing in <em>faith.</em></h2><p>Whenever Bubu and Dudu were together on a Sunday, whether in Surabaya or Tulungagung, they made time to worship.</p><p>It was a commitment they wanted to keep: to make room for God, not only in their Sundays, but in the life they were preparing to build together.</p><blockquote>“Unless the Lord builds the house, the builders labor in vain.”<cite>Psalm 127:1</cite></blockquote><p>This is more than a wedding verse. It is the foundation they want for their little family.</p></div>
-    </section>
-
-    <section class="screen story-screen" data-screen="10" aria-label="The proposal">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>10</b> / 13</span><span class="chapter-tag">THE BIG QUESTION</span></div>
-      <div class="story-art art-proposal"><div class="proposal-glow"></div><div class="ring-box" id="ringBox" role="button" tabindex="0" aria-label="Open the ring box"><div class="ring-lid"></div><div class="ring"><span>✧</span></div></div><div class="petal petal-one">✿</div><div class="petal petal-two">✿</div><div class="proposal-hint" id="proposalHint">Tap the little ring box ♡</div></div>
-      <div class="story-copy"><p class="eyebrow">MAY 1, 2026</p><h2>From “be my girlfriend”<br>to “<em>will you marry me?</em>”</h2><p>On a Labor Day holiday visit to Tulungagung, Dudu took Bubu to a rather fancy restaurant. It looked like another lovely date, but Dudu had a much bigger question planned.</p><p>He proposed. And just like that, the two people who started with a little swipe were making plans for a lifetime.</p><p>Bubu said YES. Again. And this time, forever was getting closer.</p></div>
-    </section>
-
-    <section class="screen story-screen" data-screen="11" aria-label="Preparing for forever">
-      <div class="chapter-top"><span class="chapter-number">CHAPTER <b>11</b> / 13</span><span class="chapter-tag">ALMOST HOME</span></div>
-      <div class="story-art art-home"><div class="home-sun">☼</div><div class="home"><div class="roof"></div><div class="home-body"><div class="home-window"></div><div class="home-door"></div><div class="home-heart">♡</div></div></div><img src="assets/bubu-dudu-wedding.png" alt="Bubu and Dudu dreaming of home" class="home-couple"/></div>
-      <div class="story-copy"><p class="eyebrow">FROM GIRLFRIEND TO ALMOST-WIFE</p><h2>Making room<br>for our <em>little home.</em></h2><p>Since September 2026, Bubu has been in a new chapter. More time in Tulungagung, helping Dudu with hotel work and the PlayStation rental, while preparing all the little things for their wedding.</p><p>More shared responsibilities, more wedding discussions, and more moments that make them realize: they're not just dating anymore.</p><p>They're getting ready to build a home together.</p></div>
-    </section>
-
-    <section class="screen story-screen" data-screen="12" aria-label="Birthday letter">
-      <div class="chapter-top"><span class="chapter-number">A SPECIAL CHAPTER</span><span class="chapter-tag">FROM BUBU TO DUDU</span></div>
-      <div class="story-art art-letter"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Bubu's letter"><div class="envelope-back"></div><div class="letter-paper"><div class="letter-title">To my dearest Dudu,</div><div class="letter-lines"></div><div class="letter-heart">♡</div></div><div class="envelope-flap"></div><div class="envelope-seal">B ♡ D</div></div><p class="letter-hint" id="letterHint">A little letter is waiting inside...</p></div>
-      <div class="story-copy letter-copy"><p class="eyebrow">HIS LAST BIRTHDAY AS A FIANCÉ</p><h2>One little letter,<br>with lots of <em>love.</em></h2><p>Some words are better read slowly. Bubu has written something just for her favorite person.</p></div>
-      <div class="letter-full" id="letterFull" aria-hidden="true"><button class="close-letter" id="closeLetter" aria-label="Close letter">×</button><div class="letter-full-inner"><p class="eyebrow">A LETTER FROM YOUR BUBU</p><h2>To my dearest Dudu,</h2><p>Happy birthday, my love! ♡</p><p>Your last birthday as a single man, because next year, you'll be celebrating as my husband!</p><p>I hope you know how grateful I am to have you in my life. Thank you for being patient with my slow replies, for always making the effort to see me, for welcoming me into your family, and for choosing me.</p><p>I may not know exactly what the future holds, but I know one thing: I want to face all of it with you.</p><p>I can't wait for our little home, our silly everyday moments, our future adventures, and all the birthdays we'll get to celebrate together.</p><p>May we never stop being each other's favorite person. May God always be at the center of our home.</p><p>Here's to our new beginning and a lifetime of choosing each other.</p><p>I love you endlessly, My Hubby.</p><p class="letter-sign">Forever your Bubu. ♡</p></div></div>
-    </section>
-
-    <section class="screen story-screen birthday-screen" data-screen="13" aria-label="Happy birthday">
-      <div class="chapter-top"><span class="chapter-number">THE FINAL SURPRISE</span><span class="chapter-tag">A LIFETIME TO GO</span></div>
-      <div class="story-art art-cake"><div class="cake-plate"></div><div class="cake"><div class="cake-top"></div><div class="cake-layer"></div><div class="cake-icing"></div><div class="candle candle-one"><i></i></div><div class="candle candle-two"><i></i></div><div class="candle candle-three"><i></i></div></div><button class="blow-button" id="blowButton">Tap to make a wish ♡</button><div class="confetti" id="confetti"></div></div>
-      <div class="story-copy"><p class="eyebrow">HAPPY BIRTHDAY, MY DUDU!</p><h2>Your last birthday<br>as my <em>fiancé.</em></h2><p>It's funny to think our story started with a dating app installed by two mischievous coworkers. And now, here we are: planning a wedding, preparing our future and getting ready to start our own little family.</p><p>If someone had told Bubu back then that she'd be travelling between Surabaya and Tulungagung for a boy she met online, she probably wouldn't have believed it.</p><p>But here we are, Dudu. And I wouldn't change a single thing about our story.</p><p>I can't wait for all the birthdays, movies, photobooth pictures, little adventures, prayers and ordinary days we'll share.</p><p class="final-love">Your Bubu is so ready for forever with you. ♡</p></div>
-      <div class="wedding-countdown"><p class="eyebrow">COUNTING DOWN TO FOREVER</p><h2>Our wedding day</h2><p class="wedding-date">30 January 2027</p><div class="countdown-grid"><div><b id="days">--</b><span>days</span></div><div><b id="hours">--</b><span>hours</span></div><div><b id="minutes">--</b><span>minutes</span></div><div><b id="seconds">--</b><span>seconds</span></div></div><p class="hash-tag">#ASTogether ♡</p></div>
-      <div class="ending-card"><img src="assets/bubu-dudu-birthday.png" alt="Bubu and Dudu hugging"/><h2>Our forever<br>begins soon.</h2><p>One God. Two hearts. One home.<br>A lifetime together.</p><span>Love, Bubu ♡</span><button class="restart-button" id="restartButton">Read our story again ↺</button></div>
-    </section>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <footer class="site-footer">A LITTLE WEBSITE FROM BUBU, WITH LOVE <span>♡</span></footer>
   </main>
-
-  <nav class="story-nav" id="storyNav" aria-label="Story navigation" hidden>
-    <button class="nav-button" id="prevButton" aria-label="Previous chapter">‹</button>
-    <div class="progress-wrap"><div class="progress-label"><span id="progressTitle">CHAPTER 01</span><span id="progressCount">01 / 13</span></div><div class="progress-track"><span id="progressFill"></span></div></div>
-    <button class="nav-button nav-next" id="nextButton" aria-label="Next chapter">›</button>
-  </nav>
-
-  <div class="music-panel" id="musicPanel" aria-hidden="true"><button class="music-close" id="musicClose" aria-label="Close music player">×</button><p class="eyebrow">OUR LITTLE SOUNDTRACK</p><h3>When God Made You</h3><p>NewSong feat. Natalie Grant</p><div class="music-note">♫</div><iframe class="spotify-player" title="When God Made You by NewSong featuring Natalie Grant on Spotify" src="https://open.spotify.com/embed/track/11lCU8iQnVBmOGT0TJ6Txo?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><small>Press play in the player. Browsers do not allow reliable autoplay before a visitor interacts.</small></div>
-
-  <footer class="site-footer">Made with love by Bubu, for Dudu. <span>♡</span></footer>
-  <script src="app.js"></script>
 </body>
 </html>
