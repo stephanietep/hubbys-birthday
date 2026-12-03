@@ -14,6 +14,10 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <audio id="backgroundMusic" preload="auto" loop playsinline>
+    <source src="assets/when-god-made-you.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <main class="app-shell" id="appShell">
@@ -40,7 +44,7 @@
           <span class="floating-heart heart-b" aria-hidden="true">♡</span>
           <span class="sparkle sparkle-a" aria-hidden="true">✦</span>
           <span class="sparkle sparkle-b" aria-hidden="true">✧</span>
-          <img class="couple-art hero-art" src="assets/bubu-dudu-hug.webp" alt="Bubu, the white panda, hugging Dudu, the brown bear">
+          <img class="couple-art hero-art" src="assets/scene-welcome.webp" alt="Bubu and Dudu presenting a birthday gift together">
         </div>
         <button class="primary-button" data-next type="button">Open your surprise <span aria-hidden="true">♡</span></button>
         <p class="micro-note">P.S. This little corner of the internet is only for you.</p>
@@ -51,22 +55,13 @@
         <div class="eyebrow">A WISH JUST FOR YOU</div>
         <h2 id="wishTitle">Make a <em>wish!</em></h2>
         <p class="section-copy">Close your eyes for a second, make a wish, then tap the candles.</p>
-        <div class="wish-scene">
-          <div class="wish-moon" aria-hidden="true"></div>
-          <div class="cake-stand" aria-hidden="true">
-            <div class="cake-candles">
-              <span class="candle"><i class="flame"></i></span>
-              <span class="candle"><i class="flame"></i></span>
-              <span class="candle"><i class="flame"></i></span>
-            </div>
-            <div class="cake-top"><span class="berry berry-one"></span><span class="berry berry-two"></span><span class="berry berry-three"></span></div>
-            <div class="cake-icing"></div>
-            <div class="cake-body"><span class="cake-face">♡</span></div>
-            <div class="cake-plate"></div>
-          </div>
-          <div class="wish-character"><img src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu cheering for the birthday wish"></div>
-          <span class="scene-sparkle scene-sparkle-one" aria-hidden="true">✦</span>
-          <span class="scene-sparkle scene-sparkle-two" aria-hidden="true">✧</span>
+        <div class="wish-scene" id="wishScene">
+          <img class="wish-scene-art" src="assets/scene-wish.webp" alt="Bubu and Dudu celebrating beside a candlelit birthday cake" loading="lazy">
+          <svg class="candle-smoke" viewBox="0 0 489 317" aria-hidden="true">
+            <path d="M218 135c-13-13 15-17 1-31-8-8 6-14 4-24"/>
+            <path d="M244 132c-12-12 14-18 1-30-7-8 6-14 3-24"/>
+            <path d="M270 135c-13-13 15-17 1-31-8-8 6-14 4-24"/>
+          </svg>
         </div>
         <button class="primary-button candle-button" id="blowButton" type="button">Blow the candles <span aria-hidden="true">✧</span></button>
         <p class="micro-note" id="wishMessage" aria-live="polite">Make it a good one, Dudu.</p>
@@ -89,7 +84,6 @@
           <p class="reason-card-copy" id="reasonCopy"></p>
           <button class="text-button" id="closeReason" type="button">Choose another balloon</button>
         </div>
-        <div class="mini-couple"><img src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu together"></div>
       </section>
 
       <!-- 4. Letter -->
@@ -97,11 +91,9 @@
         <div class="eyebrow">SOMETHING FROM MY HEART</div>
         <h2 id="letterTitle">A letter<br><em>from Bubu.</em></h2>
         <p class="section-copy">I saved a few words for you. Tap the envelope to open it.</p>
-        <button class="envelope-button" id="openLetter" type="button" aria-haspopup="dialog" aria-controls="letterDialog">
-          <span class="envelope-back"></span>
-          <span class="letter-peek"><span class="letter-peek-line"></span><span class="letter-peek-line short"></span><span class="letter-peek-heart">♡</span></span>
-          <span class="envelope-front"></span>
-          <span class="envelope-seal">B<span>♡</span>D</span>
+        <button class="letter-art-button" id="openLetter" type="button" aria-haspopup="dialog" aria-controls="letterDialog">
+          <img src="assets/scene-letter.webp" alt="Bubu and Dudu with a sealed love letter" loading="lazy">
+          <span>Open the letter <b aria-hidden="true">♡</b></span>
         </button>
         <p class="micro-note">A little letter, with a lot of love.</p>
         <dialog class="letter-dialog" id="letterDialog" aria-labelledby="dialogTitle">
@@ -123,12 +115,8 @@
         <div class="eyebrow">ONE MORE BEAUTIFUL BEGINNING</div>
         <h2 id="nextChapterTitle">Our next <em>chapter.</em></h2>
         <p class="section-copy">This birthday feels extra special. We're getting closer to forever.</p>
-        <div class="future-art"><img src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu, looking forward to their next chapter"><span class="future-heart" aria-hidden="true">♡</span></div>
-        <div class="date-card">
-          <span class="date-label">THE DAY WE SAY “I DO”</span>
-          <strong>30 January 2027</strong>
-          <span class="date-caption">#ASTogether</span>
-        </div>
+        <div class="future-art"><img src="assets/scene-wedding.webp" alt="Bubu in a bridal veil and Dudu in a wedding suit" loading="lazy"><span class="future-heart" aria-hidden="true">♡</span></div>
+        <p class="date-caption wedding-hashtag">#ASTogether</p>
         <div class="countdown" aria-label="Countdown to the wedding">
           <div><strong id="days">--</strong><span>days</span></div>
           <div><strong id="hours">--</strong><span>hours</span></div>
@@ -144,7 +132,7 @@
         <div class="eyebrow">TODAY IS ALL ABOUT YOU</div>
         <h2 id="finalTitle">Happy birthday,<br><em>my Dudu!</em></h2>
         <p class="section-copy">Thank you for being you, for loving me, and for choosing this life with me.</p>
-        <div class="final-art-wrap"><img class="couple-art final-art" src="assets/bubu-dudu-hug.webp" alt="Bubu and Dudu hugging with love"></div>
+        <div class="final-art-wrap"><img class="couple-art final-art" src="assets/scene-finale.webp" alt="Bubu and Dudu celebrating a birthday with cake and presents" loading="lazy"></div>
         <div class="final-note"><span>May God bless the year ahead</span><span>and every chapter after it.</span></div>
         <p class="final-sign">With all my love, <strong>Bubu ♡</strong></p>
         <button class="primary-button replay-button" id="replayButton" type="button">Replay the surprise <span aria-hidden="true">↻</span></button>
@@ -161,7 +149,11 @@
       <button class="drawer-close" id="closeMusic" type="button" aria-label="Close music player">×</button>
       <div class="music-cover"><span>♫</span></div>
       <div class="music-copy"><p class="eyebrow">OUR LITTLE SOUNDTRACK</p><strong>When God Made You</strong><span>NewSong feat. Natalie Grant</span></div>
-      <iframe title="When God Made You by NewSong featuring Natalie Grant on Spotify" src="https://open.spotify.com/embed/track/11lCU8iQnVBmOGT0TJ6Txo?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="music-player-controls">
+        <button class="music-control-button" id="musicPlayToggle" type="button" aria-pressed="false">▶ Play song</button>
+        <button class="music-control-button secondary" id="musicMuteToggle" type="button" aria-pressed="false">Mute</button>
+      </div>
+      <p class="music-status" id="musicStatus" aria-live="polite">The song starts when you open your surprise.</p>
     </aside>
 
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>

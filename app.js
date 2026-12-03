@@ -41,7 +41,60 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => showStep(currentStep + 1)));
+  // Start the supplied MP3 on the first deliberate interaction. Browsers block
+  // audible autoplay until the visitor taps or clicks; after that it loops across all screens.
+  const backgroundMusic = document.getElementById('backgroundMusic');
+  const musicPlayToggle = document.getElementById('musicPlayToggle');
+  const musicMuteToggle = document.getElementById('musicMuteToggle');
+  const musicStatus = document.getElementById('musicStatus');
+  let musicHasStarted = false;
+
+  function refreshMusicControls() {
+    const playing = !backgroundMusic.paused && !backgroundMusic.ended;
+    musicPlayToggle.textContent = playing ? 'Ⅱ Pause song' : '▶ Play song';
+    musicPlayToggle.setAttribute('aria-pressed', String(playing));
+    musicMuteToggle.textContent = backgroundMusic.muted ? 'Unmute' : 'Mute';
+    musicMuteToggle.setAttribute('aria-pressed', String(backgroundMusic.muted));
+    musicTrigger.querySelector('span:last-child').textContent = playing ? 'Song playing' : 'Our song';
+  }
+
+  async function startBackgroundMusic() {
+    if (musicHasStarted && !backgroundMusic.paused) return;
+    try {
+      const playRequest = backgroundMusic.play();
+      if (playRequest && typeof playRequest.then === 'function') await playRequest;
+      musicHasStarted = true;
+      musicStatus.textContent = 'Playing for you, from Bubu ♡';
+      refreshMusicControls();
+    } catch (error) {
+      musicStatus.textContent = 'Tap “Play song” to start the music.';
+      refreshMusicControls();
+    }
+  }
+
+  function pauseBackgroundMusic() {
+    backgroundMusic.pause();
+    musicStatus.textContent = 'Song paused.';
+    refreshMusicControls();
+  }
+
+  backgroundMusic.addEventListener('play', refreshMusicControls);
+  backgroundMusic.addEventListener('pause', refreshMusicControls);
+  backgroundMusic.addEventListener('ended', refreshMusicControls);
+  musicPlayToggle.addEventListener('click', () => {
+    if (backgroundMusic.paused) startBackgroundMusic();
+    else pauseBackgroundMusic();
+  });
+  musicMuteToggle.addEventListener('click', () => {
+    backgroundMusic.muted = !backgroundMusic.muted;
+    musicStatus.textContent = backgroundMusic.muted ? 'The song is muted.' : (backgroundMusic.paused ? 'Song ready to play.' : 'Playing for you, from Bubu ♡');
+    refreshMusicControls();
+  });
+
+  document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => {
+    if (currentStep === 0) startBackgroundMusic();
+    showStep(currentStep + 1);
+  }));
   previousButton.addEventListener('click', () => showStep(currentStep - 1));
   nextButton.addEventListener('click', () => showStep(currentStep + 1));
   document.getElementById('replayButton').addEventListener('click', () => {
@@ -83,7 +136,7 @@
   let wishMade = false;
   function resetWish() {
     wishMade = false;
-    document.querySelector('.cake-stand').classList.remove('candles-out');
+    document.getElementById('wishScene').classList.remove('candles-out');
     blowButton.disabled = false;
     blowButton.innerHTML = 'Blow the candles <span aria-hidden="true">✧</span>';
     wishMessage.textContent = 'Make it a good one, Dudu.';
@@ -91,7 +144,7 @@
   blowButton.addEventListener('click', () => {
     if (wishMade) return;
     wishMade = true;
-    document.querySelector('.cake-stand').classList.add('candles-out');
+    document.getElementById('wishScene').classList.add('candles-out');
     blowButton.textContent = 'Wish made! Happy birthday, Dudu ♡';
     blowButton.disabled = true;
     wishMessage.textContent = 'May this year bring you so much joy.';
@@ -163,6 +216,7 @@
   }
   musicTrigger.addEventListener('click', () => musicDrawer.classList.contains('open') ? closeMusic() : openMusic());
   document.getElementById('closeMusic').addEventListener('click', closeMusic);
+  refreshMusicControls();
 
   function burstConfetti(amount) {
     const colors = ['#f2c979', '#f3a6b6', '#b8cbed', '#d1b8e9', '#fff0ce', '#ffffff'];
