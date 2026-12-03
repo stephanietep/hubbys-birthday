@@ -1,42 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
-<title id="title">Bubu and Dudu</title><desc id="desc">A cute white bear and a warm brown bear cuddling together, with rosy cheeks and small hearts.</desc>
-<defs>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
- <linearGradient id="whiteFur" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f0e8e9"/></linearGradient>
- <linearGradient id="brownFur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c59a7e"/><stop offset="1" stop-color="#9c725b"/></linearGradient>
-</defs>
-<ellipse cx="320" cy="375" rx="205" ry="24" fill="#b68e9c" opacity=".16" filter="url(#shadow)"/>
-<!-- Dudu body -->
-<ellipse cx="392" cy="286" rx="117" ry="103" fill="url(#brownFur)"/>
-<ellipse cx="389" cy="312" rx="69" ry="69" fill="#d4b49d" opacity=".65"/>
-<ellipse cx="322" cy="348" rx="54" ry="25" fill="#a87c64"/>
-<!-- Dudu ears -->
-<circle cx="324" cy="111" r="49" fill="#895f4c"/><circle cx="324" cy="111" r="28" fill="#d8b8a5"/>
-<circle cx="470" cy="100" r="48" fill="#895f4c"/><circle cx="470" cy="100" r="27" fill="#d8b8a5"/>
-<!-- Dudu head -->
-<ellipse cx="397" cy="184" rx="116" ry="103" fill="url(#brownFur)"/>
-<ellipse cx="397" cy="213" rx="73" ry="48" fill="#e0c6b4"/>
-<ellipse cx="397" cy="202" rx="11" ry="8" fill="#543b35"/>
-<circle cx="354" cy="177" r="7" fill="#493631"/><circle cx="439" cy="177" r="7" fill="#493631"/>
-<ellipse cx="333" cy="207" rx="18" ry="10" fill="#e9a5a8" opacity=".65"/><ellipse cx="461" cy="207" rx="18" ry="10" fill="#e9a5a8" opacity=".65"/>
-<path d="M384 222q13 13 26 0" fill="none" stroke="#6f4b43" stroke-width="4" stroke-linecap="round"/>
-<!-- Bubu body -->
-<ellipse cx="246" cy="289" rx="115" ry="104" fill="url(#whiteFur)" stroke="#e9e0e3" stroke-width="3"/>
-<ellipse cx="247" cy="318" rx="67" ry="68" fill="#fff" opacity=".9"/>
-<ellipse cx="180" cy="349" rx="52" ry="24" fill="#e8dfe2"/>
-<!-- Bubu arms hugging Dudu -->
-<path d="M313 282q47 6 79 50q-4 36-33 30q-39-36-73-32" fill="none" stroke="#f7f3f3" stroke-width="36" stroke-linecap="round"/>
-<!-- Bubu ears -->
-<circle cx="172" cy="104" r="49" fill="#fff" stroke="#e9e0e3" stroke-width="3"/><circle cx="172" cy="104" r="26" fill="#eadce1"/>
-<circle cx="313" cy="101" r="48" fill="#fff" stroke="#e9e0e3" stroke-width="3"/><circle cx="313" cy="101" r="26" fill="#eadce1"/>
-<!-- Bubu head -->
-<ellipse cx="244" cy="179" rx="112" ry="101" fill="url(#whiteFur)" stroke="#e9e0e3" stroke-width="3"/>
-<ellipse cx="244" cy="209" rx="71" ry="46" fill="#fff"/>
-<circle cx="205" cy="173" r="7" fill="#493e43"/><circle cx="284" cy="173" r="7" fill="#493e43"/>
-<ellipse cx="181" cy="205" rx="17" ry="10" fill="#efb0ba" opacity=".76"/><ellipse cx="307" cy="205" rx="17" ry="10" fill="#efb0ba" opacity=".76"/>
-<path d="M236 218q8 8 16 0" fill="none" stroke="#78646b" stroke-width="4" stroke-linecap="round"/>
-<!-- tiny heart -->
-<path d="M320 43c-12-19-39-6-31 13 6 13 31 27 31 27s25-14 31-27c8-19-19-32-31-13z" fill="#e59ab4"/>
-<path d="M105 268c-7-11-23-4-18 8 4 8 18 16 18 16s14-8 18-16c5-12-11-19-18-8z" fill="#e7a8bd" opacity=".75"/>
-<path d="M527 245c-7-11-23-4-18 8 4 8 18 16 18 16s14-8 18-16c5-12-11-19-18-8z" fill="#e7a8bd" opacity=".75"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" role="img" aria-labelledby="title desc">
+  <title id="title">Bubu and Dudu</title>
+  <desc id="desc">Two chubby kawaii bear characters cuddling: a white panda-like bear with dark ears and pink cheeks, and a warm brown bear with golden cheeks.</desc>
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <ellipse cx="365" cy="452" rx="230" ry="23" fill="#7a4939" opacity=".12" filter="url(#softShadow)"/>
+
+  <!-- Dudu: warm brown bear, drawn first so Bubu can cuddle in front -->
+  <g stroke="#5b3025" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- body and feet -->
+    <path d="M350 330 Q365 298 420 298 Q482 298 508 340 Q529 375 512 425 Q502 451 470 451 L372 451 Q337 447 333 416 Q325 371 350 330Z" fill="#c99473"/>
+    <ellipse cx="393" cy="432" rx="36" ry="24" fill="#bd8868"/>
+    <ellipse cx="485" cy="432" rx="36" ry="24" fill="#bd8868"/>
+    <!-- ears -->
+    <circle cx="364" cy="105" r="48" fill="#86543e"/>
+    <circle cx="364" cy="105" r="25" fill="#c99473" stroke="none"/>
+    <circle cx="574" cy="105" r="48" fill="#86543e"/>
+    <circle cx="574" cy="105" r="25" fill="#c99473" stroke="none"/>
+    <!-- head -->
+    <path d="M330 222 Q318 145 376 91 Q416 55 470 67 Q531 53 580 99 Q627 143 613 224 Q602 304 526 324 Q456 346 382 316 Q340 296 330 222Z" fill="#d7a17f"/>
+    <!-- tiny arms -->
+    <path d="M352 354 Q321 367 321 394 Q324 414 351 407 L391 378" fill="#d7a17f"/>
+    <path d="M497 359 Q531 367 534 394 Q531 415 506 409 L476 388" fill="#d7a17f"/>
+  </g>
+  <!-- Dudu face -->
+  <g>
+    <circle cx="421" cy="212" r="11" fill="#4b2a23"/>
+    <circle cx="540" cy="212" r="11" fill="#4b2a23"/>
+    <circle cx="385" cy="250" r="26" fill="#f3c66f" opacity=".95"/>
+    <circle cx="578" cy="250" r="26" fill="#f3c66f" opacity=".95"/>
+    <path d="M463 246 Q470 255 478 246 Q487 255 494 246 Q497 270 478 276 Q460 272 463 246Z" fill="#f28f94" stroke="#5b3025" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M467 247 Q478 254 490 247" fill="none" stroke="#5b3025" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bubu: white panda-like bear with cocoa ears and rosy cheeks -->
+  <g stroke="#5b3025" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- body -->
+    <path d="M145 335 Q160 296 219 296 Q280 294 303 342 Q319 377 305 426 Q297 451 265 451 L158 451 Q124 447 120 417 Q118 371 145 335Z" fill="#fffdfb"/>
+    <ellipse cx="183" cy="432" rx="35" ry="23" fill="#fffdfb"/>
+    <ellipse cx="273" cy="432" rx="35" ry="23" fill="#fffdfb"/>
+    <!-- ears -->
+    <circle cx="151" cy="112" r="49" fill="#5b3025"/>
+    <circle cx="151" cy="112" r="24" fill="#5b3025" stroke="none"/>
+    <circle cx="315" cy="112" r="49" fill="#5b3025"/>
+    <circle cx="315" cy="112" r="24" fill="#5b3025" stroke="none"/>
+    <!-- head -->
+    <path d="M103 222 Q91 145 147 92 Q188 55 236 68 Q293 55 337 102 Q377 145 365 220 Q353 297 281 319 Q210 340 148 312 Q111 292 103 222Z" fill="#fffdfb"/>
+    <!-- hug arm crossing toward Dudu -->
+    <path d="M276 352 Q325 333 366 363 Q393 383 383 404 Q373 423 349 409 L292 390" fill="#fffdfb"/>
+  </g>
+  <!-- Bubu face -->
+  <g>
+    <circle cx="190" cy="211" r="11" fill="#4b2a23"/>
+    <circle cx="294" cy="211" r="11" fill="#4b2a23"/>
+    <circle cx="151" cy="250" r="26" fill="#f3aeb7" opacity=".95"/>
+    <circle cx="333" cy="250" r="26" fill="#f3aeb7" opacity=".95"/>
+    <path d="M230 245 Q237 254 245 245 Q253 254 261 245 Q264 269 245 276 Q227 272 230 245Z" fill="#f28f94" stroke="#5b3025" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M234 246 Q245 253 257 246" fill="none" stroke="#5b3025" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- little paws touching and floating hearts -->
+  <path d="M306 392 Q324 380 345 394" fill="none" stroke="#5b3025" stroke-width="9" stroke-linecap="round"/>
+  <path d="M360 43 C348 20 315 31 322 57 C328 76 360 96 360 96 Q392 75 398 56 C406 29 373 20 360 43Z" fill="#e99aaf" stroke="#b96f87" stroke-width="5"/>
+  <path d="M92 330 C84 315 62 323 67 341 C72 353 92 366 92 366 Q113 351 117 340 C122 322 100 315 92 330Z" fill="#f1b5c4" opacity=".9"/>
+  <path d="M628 332 C620 317 598 325 603 343 C608 355 628 368 628 368 Q649 353 653 342 C658 324 636 317 628 332Z" fill="#f1b5c4" opacity=".9"/>
 </svg>
