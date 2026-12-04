@@ -20,7 +20,7 @@
   </audio>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
-  <main class="app-shell" id="appShell">
+  <main class="app-shell cover-active" id="appShell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Bubu and Dudu birthday surprise home"><span class="brand-mark">B<span>♡</span>D</span><span class="brand-caption">a little surprise</span></a>
       <button class="music-trigger" id="musicTrigger" aria-expanded="false" aria-controls="musicDrawer" type="button"><span class="music-icon" aria-hidden="true">♫</span><span>Our song</span></button>
@@ -34,20 +34,13 @@
     </div>
 
     <div class="stage" id="top">
-      <!-- 1. Welcome -->
-      <section class="screen active" data-step="0" aria-labelledby="welcomeTitle">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> MADE WITH LOVE, FROM BUBU</div>
-        <h1 id="welcomeTitle">A little birthday<br>surprise for <em>my Dudu.</em></h1>
-        <p class="intro-copy">A tiny space, made just to celebrate you. Ready, birthday boy?</p>
-        <div class="hero-art-wrap">
-          <span class="floating-heart heart-a" aria-hidden="true">♥</span>
-          <span class="floating-heart heart-b" aria-hidden="true">♡</span>
-          <span class="sparkle sparkle-a" aria-hidden="true">✦</span>
-          <span class="sparkle sparkle-b" aria-hidden="true">✧</span>
-          <img class="couple-art hero-art" src="assets/scene-welcome.webp" alt="Bubu and Dudu presenting a birthday gift together">
+      <!-- 1. Welcome cover: one complete portrait illustration, matching the approved visual preview. -->
+      <section class="screen screen-cover active" data-step="0" aria-label="A birthday surprise for Dudu" aria-labelledby="welcomeTitle">
+        <div class="cover-art-frame">
+          <img class="cover-art-image" src="assets/cover-page1.png" alt="A Birthday Surprise for My Dudu: Bubu and Dudu holding a wrapped birthday present beneath glowing string lights, with an Open Your Surprise button." width="941" height="1672" fetchpriority="high">
+          <h1 class="visually-hidden" id="welcomeTitle">A Birthday Surprise for My Dudu</h1>
+          <button class="cover-open-hitarea" data-next type="button" aria-label="Open your surprise and start the birthday music"></button>
         </div>
-        <button class="primary-button" data-next type="button">Open your surprise <span aria-hidden="true">♡</span></button>
-        <p class="micro-note">P.S. This little corner of the internet is only for you.</p>
       </section>
 
       <!-- 2. Make a wish -->

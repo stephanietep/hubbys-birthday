@@ -136,6 +136,53 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
 .confetti-piece { position:absolute; top:-20px; width:8px; height:13px; border-radius:2px; opacity:0; animation:confettiFall var(--duration,3.5s) ease-in forwards; animation-delay:var(--delay,0s); }
 @keyframes confettiFall { 0% { opacity:0; transform:translate3d(0,-3vh,0) rotate(0deg) } 9% { opacity:1 } 100% { opacity:0; transform:translate3d(var(--drift,20px),105vh,0) rotate(var(--spin,720deg)) } }
 .site-footer { flex:none; padding:8px 0 2px; color:rgba(172,184,211,.5); text-align:center; font-size:8px; font-weight:700; letter-spacing:.19em; }.site-footer span { color:var(--pink); }
+
+/* Page 1: full-bleed birthday cover, composed as one complete portrait scene. */
+.app-shell.cover-active {
+  width:100%; max-width:none; min-height:100svh; min-height:100dvh;
+  padding:0; align-items:center; justify-content:center; overflow:hidden;
+}
+.app-shell.cover-active .topbar,
+.app-shell.cover-active .progress-area,
+.app-shell.cover-active .bottom-nav,
+.app-shell.cover-active .site-footer { display:none !important; }
+.app-shell.cover-active .stage {
+  width:100%; min-height:100svh; min-height:100dvh; flex:1 1 auto;
+  display:flex; align-items:center; justify-content:center;
+}
+.app-shell.cover-active .screen.screen-cover {
+  position:relative; isolation:isolate;
+  width:100%; height:100svh; height:100dvh; min-height:0; margin:0; padding:0;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  animation:none;
+}
+.app-shell.cover-active .screen.screen-cover::before {
+  content:""; position:absolute; z-index:-1; inset:-32px;
+  background:url("assets/cover-page1.png") center / cover no-repeat;
+  filter:blur(28px) brightness(.58) saturate(1.18); opacity:.72; transform:scale(1.06);
+}
+.app-shell.cover-active::before { content:none !important; }
+.cover-art-frame {
+  position:relative; flex:none;
+  width:min(100vw, calc(100svh * 0.5628));
+  width:min(100vw, calc(100dvh * 0.5628));
+  aspect-ratio:941 / 1672; max-height:100svh; max-height:100dvh;
+  overflow:hidden; background:#0b1530;
+}
+.cover-art-image { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+.cover-open-hitarea {
+  position:absolute; z-index:3; left:10.9%; top:77.1%; width:78%; height:9.5%;
+  padding:0; border:0; border-radius:999px; background:transparent; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.cover-open-hitarea:hover { background:rgba(255,255,255,.035); }
+.cover-open-hitarea:focus-visible { outline:3px solid #fff1cf; outline-offset:4px; background:rgba(255,255,255,.05); }
+.visually-hidden { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+@media (max-aspect-ratio: 9 / 16) {
+  .cover-art-frame { width:100vw; }
+}
+@media (prefers-reduced-motion:reduce) { .cover-open-hitarea { transition:none; } }
+
 @media (min-width:600px) { .app-shell { min-height:100vh; padding-top:24px; padding-bottom:18px; }.screen { min-height:660px; }.stage { align-items:center; }.app-shell::before { content:""; position:absolute; top:66px; bottom:48px; left:0; right:0; border:1px solid rgba(255,255,255,.06); border-radius:34px; pointer-events:none; } }
 @media (max-height:760px) { .screen { min-height:570px; padding-top:17px; }.hero-art-wrap { min-height:210px; margin-top:11px; }.hero-art { max-height:235px; }.wish-scene { min-height:280px; }.future-art { height:auto; }.future-art img { max-height:220px; }.final-art { max-height:210px; } }
 @media (max-width:380px) { .app-shell { padding-left:17px; padding-right:17px; }.screen { min-height:590px; }.balloon-grid { gap:14px; }.balloon { min-height:101px; }.countdown { gap:5px; }.countdown strong { font-size:20px; } }

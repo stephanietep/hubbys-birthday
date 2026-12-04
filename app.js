@@ -2,6 +2,7 @@
   'use strict';
 
   const screens = [...document.querySelectorAll('.screen')];
+  const appShell = document.getElementById('appShell');
   const hearts = [...document.querySelectorAll('.progress-heart')];
   const previousButton = document.getElementById('previousButton');
   const nextButton = document.getElementById('nextButton');
@@ -24,6 +25,7 @@
 
   function showStep(index) {
     currentStep = Math.max(0, Math.min(screens.length - 1, index));
+    appShell.classList.toggle('cover-active', currentStep === 0);
     screens.forEach((screen, i) => {
       const active = i === currentStep;
       screen.hidden = !active;
