@@ -24,8 +24,15 @@
   ];
 
   function showStep(index) {
-    currentStep = Math.max(0, Math.min(screens.length - 1, index));
+    const requestedStep = Math.max(0, Math.min(screens.length - 1, index));
+    if (currentStep === 1 && requestedStep > 1 && !wishMade) {
+      if (wishStatus) { wishStatus.hidden = false; wishStatus.textContent = 'Make your wish first. Blow the candles or tap the cake ♡'; }
+      return;
+    }
+    if (currentStep === 1 && requestedStep !== 1) stopWishMicrophone();
+    currentStep = requestedStep;
     appShell.classList.toggle('cover-active', currentStep === 0);
+    appShell.classList.toggle('wish-active', currentStep === 1);
     screens.forEach((screen, i) => {
       const active = i === currentStep;
       screen.hidden = !active;
@@ -132,26 +139,192 @@
     }
   }, { passive: true });
 
-  // Birthday wish: tapping the candles puts them out and starts a small celebration.
-  const blowButton = document.getElementById('blowButton');
-  const wishMessage = document.getElementById('wishMessage');
+  // Birthday wish: use the phone microphone to detect a real blowing sound.
+  // Audio stays in the browser; no recording or upload is created. If microphone
+  // permission is unavailable, the cake itself remains a one-tap fallback.
+  const wishScene = document.getElementById('wishScene');
+  const wishMicButton = document.getElementById('wishMicButton');
+  const wishCakeTap = document.getElementById('wishCakeTap');
+  const wishFallback = document.getElementById('wishFallback');
+  const wishContinue = document.getElementById('wishContinue');
+  const wishStatus = document.getElementById('wishStatus');
+  const wishWind = document.getElementById('wishWind');
   let wishMade = false;
-  function resetWish() {
-    wishMade = false;
-    document.getElementById('wishScene').classList.remove('candles-out');
-    blowButton.disabled = false;
-    blowButton.innerHTML = 'Blow the candles <span aria-hidden="true">✧</span>';
-    wishMessage.textContent = 'Make it a good one, Dudu.';
+  let micStream = null;
+  let wishAudioContext = null;
+  let wishAnalyser = null;
+  let wishTimeData = null;
+  let wishFrequencyData = null;
+  let wishRaf = 0;
+  let wishListeningStarted = 0;
+  let ambientRms = 0;
+  let ambientSamples = 0;
+  let blowDuration = 0;
+  let previousFrameTime = 0;
+
+  function setWishStatus(message, visible = true) {
+    wishStatus.textContent = message;
+    wishStatus.hidden = !visible;
   }
-  blowButton.addEventListener('click', () => {
+
+  function stopWishMicrophone() {
+    if (wishRaf) cancelAnimationFrame(wishRaf);
+    wishRaf = 0;
+    if (micStream) {
+      micStream.getTracks().forEach(track => track.stop());
+      micStream = null;
+    }
+    if (wishAudioContext) {
+      const oldContext = wishAudioContext;
+      wishAudioContext = null;
+      try { oldContext.close(); } catch (error) { /* already closed */ }
+    }
+    wishAnalyser = null;
+    wishTimeData = null;
+    wishFrequencyData = null;
+    wishMicButton.classList.remove('listening');
+    wishMicButton.disabled = false;
+  }
+
+  function finishWish(method) {
     if (wishMade) return;
     wishMade = true;
-    document.getElementById('wishScene').classList.add('candles-out');
-    blowButton.textContent = 'Wish made! Happy birthday, Dudu ♡';
-    blowButton.disabled = true;
-    wishMessage.textContent = 'May this year bring you so much joy.';
-    burstConfetti(42);
-  });
+    stopWishMicrophone();
+    wishScene.classList.add('candles-out');
+    wishMicButton.hidden = true;
+    wishCakeTap.hidden = true;
+    wishFallback.hidden = true;
+    wishContinue.hidden = false;
+    wishWind.classList.add('active');
+    setWishStatus(method === 'microphone'
+      ? 'I heard that lovely blow! Your wish is on its way ♡'
+      : 'Wish made! Sending all your birthday wishes to the stars ♡');
+    wishContinue.focus({ preventScroll: true });
+    burstConfetti(method === 'microphone' ? 54 : 36);
+  }
+
+  function monitorWishMicrophone() {
+    if (!wishAnalyser || wishMade) return;
+    const now = performance.now();
+    const frameDelta = previousFrameTime ? Math.min(40, now - previousFrameTime) : 16;
+    previousFrameTime = now;
+    wishAnalyser.getFloatTimeDomainData(wishTimeData);
+    wishAnalyser.getByteFrequencyData(wishFrequencyData);
+
+    let squares = 0;
+    let zeroCrossings = 0;
+    for (let i = 0; i < wishTimeData.length; i++) {
+      const sample = wishTimeData[i];
+      squares += sample * sample;
+      if (i > 0 && ((wishTimeData[i - 1] < 0 && sample >= 0) || (wishTimeData[i - 1] >= 0 && sample < 0))) zeroCrossings++;
+    }
+    const rms = Math.sqrt(squares / wishTimeData.length);
+    const zeroRate = zeroCrossings / wishTimeData.length;
+    const binHz = wishAudioContext.sampleRate / wishAnalyser.fftSize;
+    const firstBin = Math.max(1, Math.floor(850 / binHz));
+    const lastBin = Math.min(wishFrequencyData.length - 1, Math.floor(5200 / binHz));
+    let highBand = 0;
+    for (let i = firstBin; i <= lastBin; i++) highBand += wishFrequencyData[i];
+    highBand = highBand / Math.max(1, lastBin - firstBin + 1) / 255;
+
+    const elapsed = now - wishListeningStarted;
+    if (elapsed < 900) {
+      ambientRms += rms;
+      ambientSamples++;
+      setWishStatus('Listening to your microphone… get ready to blow ♡');
+    } else {
+      const noiseFloor = ambientSamples ? ambientRms / ambientSamples : 0.012;
+      const levelThreshold = Math.max(0.045, noiseFloor * 2.7);
+      // A breath is a sustained broadband noise burst, unlike a quick tap or click.
+      const soundsLikeBlow = rms > levelThreshold && highBand > 0.055 && zeroRate > 0.08;
+      blowDuration = soundsLikeBlow ? blowDuration + frameDelta : Math.max(0, blowDuration - frameDelta * 0.8);
+      if (soundsLikeBlow) setWishStatus('That sounds like a wish… keep blowing! ♡');
+      else setWishStatus('Listening… blow gently toward your phone microphone ♡');
+      if (blowDuration >= 260) {
+        finishWish('microphone');
+        return;
+      }
+    }
+
+    if (elapsed > 22000) {
+      stopWishMicrophone();
+      setWishStatus('I couldn’t hear a blow. You can tap the cake instead ♡');
+      wishFallback.hidden = false;
+      return;
+    }
+    wishRaf = requestAnimationFrame(monitorWishMicrophone);
+  }
+
+  async function startWishMicrophone() {
+    if (wishMade || micStream) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setWishStatus('Microphone isn’t available in this browser. Tap the cake instead ♡');
+      wishFallback.hidden = false;
+      return;
+    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      setWishStatus('This browser can’t listen for a blow. Tap the cake instead ♡');
+      wishFallback.hidden = false;
+      return;
+    }
+
+    wishMicButton.disabled = true;
+    wishMicButton.classList.add('listening');
+    setWishStatus('Please allow microphone access, then blow toward your phone ♡');
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+      if (currentStep !== 1 || wishMade) {
+        micStream.getTracks().forEach(track => track.stop());
+        micStream = null;
+        wishMicButton.disabled = false;
+        wishMicButton.classList.remove('listening');
+        return;
+      }
+      wishAudioContext = new AudioContextClass();
+      await wishAudioContext.resume();
+      const source = wishAudioContext.createMediaStreamSource(micStream);
+      wishAnalyser = wishAudioContext.createAnalyser();
+      wishAnalyser.fftSize = 2048;
+      wishAnalyser.smoothingTimeConstant = 0.28;
+      source.connect(wishAnalyser);
+      wishTimeData = new Float32Array(wishAnalyser.fftSize);
+      wishFrequencyData = new Uint8Array(wishAnalyser.frequencyBinCount);
+      wishListeningStarted = performance.now();
+      ambientRms = 0;
+      ambientSamples = 0;
+      blowDuration = 0;
+      previousFrameTime = 0;
+      wishRaf = requestAnimationFrame(monitorWishMicrophone);
+    } catch (error) {
+      stopWishMicrophone();
+      const message = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError')
+        ? 'Microphone permission was not granted. Tap the cake to put out the candles ♡'
+        : 'I can’t access the microphone right now. Tap the cake instead ♡';
+      setWishStatus(message);
+      wishFallback.hidden = false;
+    }
+  }
+
+  function resetWish() {
+    stopWishMicrophone();
+    wishMade = false;
+    wishScene.classList.remove('candles-out');
+    wishWind.classList.remove('active');
+    wishMicButton.hidden = false;
+    wishCakeTap.hidden = false;
+    wishFallback.hidden = true;
+    wishContinue.hidden = true;
+    setWishStatus('', false);
+  }
+
+  wishMicButton.addEventListener('click', startWishMicrophone);
+  wishCakeTap.addEventListener('click', () => finishWish('tap'));
+  wishFallback.addEventListener('click', () => finishWish('tap'));
+  wishContinue.addEventListener('click', () => showStep(2));
+  window.addEventListener('pagehide', stopWishMicrophone);
 
   // The four balloons reveal one short, personal note each.
   const reasons = {

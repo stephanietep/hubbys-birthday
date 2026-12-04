@@ -348,3 +348,231 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
   .app-shell.cover-active .cover-open-hitarea::after { animation:none !important; }
   .app-shell.cover-active .cover-open-hitarea::before { opacity:.48; }
 }
+
+/* Page 2: full-screen Make a Wish scene, with real microphone interaction. */
+.app-shell.wish-active {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  max-height:100dvh;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  align-items:stretch;
+  justify-content:stretch;
+}
+.app-shell.wish-active .topbar,
+.app-shell.wish-active .progress-area,
+.app-shell.wish-active .bottom-nav,
+.app-shell.wish-active .site-footer { display:none !important; }
+.app-shell.wish-active::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-32px;
+  background:url("assets/scene-wish-page2.webp") center / cover no-repeat;
+  filter:blur(28px) brightness(.58) saturate(1.15);
+  opacity:.72;
+}
+.app-shell.wish-active .stage {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+}
+.app-shell.wish-active .screen-wish-art {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  display:block;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  animation:none;
+}
+.wish-page-frame {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#0b1530;
+  isolation:isolate;
+}
+.wish-page-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.wish-page-frame [hidden] { display:none !important; }
+.wish-cake-hitarea,
+.wish-mic-hitarea {
+  position:absolute;
+  z-index:3;
+  display:block;
+  padding:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+/* Tapping the cake is the accessible fallback if the browser blocks microphone access. */
+.wish-cake-hitarea { left:19%; top:47%; width:62%; height:25%; border-radius:30px; }
+/* The artwork's printed microphone icon is the live-microphone control. */
+.wish-mic-hitarea { left:35%; top:77.5%; width:30%; height:13%; border-radius:50%; }
+.wish-mic-hitarea:focus-visible,
+.wish-cake-hitarea:focus-visible { outline:3px solid #fff1c8; outline-offset:3px; }
+.wish-mic-hitarea.listening::before {
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:3px solid rgba(255,231,166,.95);
+  border-radius:50%;
+  box-shadow:0 0 18px rgba(255,213,122,.82),inset 0 0 12px rgba(255,255,255,.22);
+  animation:micListenPulse 1.15s ease-in-out infinite;
+}
+@keyframes micListenPulse {
+  0%,100% { transform:scale(.96); opacity:.58; }
+  50% { transform:scale(1.08); opacity:1; }
+}
+.wish-status {
+  position:absolute;
+  z-index:7;
+  left:8%;
+  right:8%;
+  bottom:2.5%;
+  margin:0;
+  padding:8px 13px;
+  border:1px solid rgba(255,235,192,.7);
+  border-radius:999px;
+  color:#fff6e9;
+  background:rgba(12,24,52,.88);
+  box-shadow:0 5px 20px rgba(0,0,0,.22);
+  font:600 clamp(10px,2.8vw,13px)/1.35 var(--sans);
+  text-align:center;
+  backdrop-filter:blur(8px);
+}
+.wish-fallback-button,
+.wish-continue-button {
+  position:absolute;
+  z-index:8;
+  left:18%;
+  top:79.1%;
+  width:64%;
+  min-height:7.2%;
+  padding:9px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid rgba(255,246,222,.98);
+  border-radius:999px;
+  color:#382a32;
+  background:linear-gradient(135deg,#fff0c8,#f4cd83);
+  box-shadow:0 7px 23px rgba(5,12,32,.28),0 0 17px rgba(255,218,137,.45);
+  font:800 clamp(11px,3.1vw,15px)/1.15 var(--sans);
+  text-align:center;
+  cursor:pointer;
+  touch-action:manipulation;
+  animation:wishButtonIn .35s ease both;
+}
+.wish-continue-button { background:linear-gradient(135deg,#fff0cb,#f3bfcb); }
+.wish-fallback-button:active,
+.wish-continue-button:active { transform:scale(.97); }
+@keyframes wishButtonIn { from { opacity:0; transform:translateY(9px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
+.wish-smoke-layer {
+  position:absolute;
+  z-index:5;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:0;
+}
+.wish-smoke-layer .smoke-puff {
+  position:absolute;
+  top:46.5%;
+  width:13%;
+  height:9.5%;
+  border-radius:50%;
+  opacity:0;
+  transform:translate(-50%,12px) scale(.22);
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(248,246,241,.99) 0 32%,rgba(236,234,231,.98) 53%,rgba(222,226,231,.90) 66%,rgba(222,226,231,0) 82%);
+  filter:blur(1.2px);
+}
+.wish-smoke-layer .smoke-one { left:40.7%; }
+.wish-smoke-layer .smoke-two { left:49.8%; top:45.2%; width:15.5%; height:12%; }
+.wish-smoke-layer .smoke-three { left:59%; }
+.wish-page-frame.candles-out .wish-smoke-layer { opacity:1; }
+.wish-page-frame.candles-out .smoke-puff { animation:candleSmokeOut 1.25s cubic-bezier(.16,.78,.2,1) forwards; }
+.wish-page-frame.candles-out .smoke-two { animation-delay:.08s; }
+.wish-page-frame.candles-out .smoke-three { animation-delay:.16s; }
+@keyframes candleSmokeOut {
+  0% { opacity:0; transform:translate(-50%,9px) scale(.2); }
+  38% { opacity:.98; transform:translate(-50%,-3px) scale(1.1); }
+  100% { opacity:.98; transform:translate(-50%,-12px) scale(1.15); }
+}
+.wish-wind {
+  position:absolute;
+  z-index:6;
+  top:48.5%;
+  left:8%;
+  width:84%;
+  height:10%;
+  pointer-events:none;
+  opacity:0;
+  transform:translateX(-25%);
+}
+.wish-wind svg { width:100%; height:100%; overflow:visible; }
+.wish-wind path {
+  fill:none;
+  stroke:#fff8e9;
+  stroke-width:5;
+  stroke-linecap:round;
+  stroke-dasharray:28 20;
+  filter:drop-shadow(0 0 6px rgba(255,240,208,.9));
+}
+.wish-wind.active { opacity:1; animation:windAcross .65s ease-out both; }
+.wish-wind.active path { animation:windDash .65s ease-out both; }
+@keyframes windAcross { 0% { opacity:0; transform:translateX(-30%); } 25% { opacity:1; } 100% { opacity:0; transform:translateX(18%); } }
+@keyframes windDash { to { stroke-dashoffset:-95; } }
+@media (min-width:700px), (orientation:landscape) and (max-height:520px) {
+  .app-shell.wish-active .stage { align-items:center; justify-content:center; }
+  .app-shell.wish-active .screen-wish-art { display:flex; align-items:center; justify-content:center; }
+  .app-shell.wish-active .wish-page-frame {
+    position:relative;
+    inset:auto;
+    width:min(100vw,calc(100dvh * .5628));
+    height:100dvh;
+    max-height:100dvh;
+  }
+  .wish-page-image { object-fit:contain; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .wish-mic-hitarea.listening::before,
+  .wish-page-frame.candles-out .smoke-puff,
+  .wish-wind.active,
+  .wish-wind.active path { animation:none !important; }
+  .wish-page-frame.candles-out .smoke-puff { opacity:.98; transform:translate(-50%,-10px) scale(1.1); }
+}
