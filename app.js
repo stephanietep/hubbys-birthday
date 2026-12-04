@@ -404,16 +404,20 @@
 
       balloon.disabled = true;
       balloon.classList.add('pop-fly');
-      openReasonMessage(reason);
 
+      // Let the visitor see the whole pop-and-float animation before the message card appears.
+      let popFinished = false;
       const finishPop = () => {
+        if (popFinished) return;
+        popFinished = true;
         balloon.classList.add('popped');
         balloon.classList.remove('pop-fly');
+        openReasonMessage(reason);
       };
       balloon.addEventListener('animationend', event => {
         if (event.animationName === 'reasonBalloonPop') finishPop();
-      }, { once: true });
-      window.setTimeout(finishPop, 1050);
+      });
+      window.setTimeout(finishPop, 980);
     });
   });
 
@@ -424,8 +428,12 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !reasonOverlay.hidden) closeReasonMessage(true);
   });
-  reasonsNextButton.addEventListener('click', () => {
+  reasonsNextButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    // The printed artwork has a transparent, accessible hit target directly over its Continue pill.
     // Continue is intentionally available at any time; opening all four balloons is optional.
+    if (currentStep !== 2) return;
     closeReasonMessage(false);
     showStep(3);
   });
