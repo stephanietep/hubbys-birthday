@@ -198,3 +198,98 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
 .wedding-hashtag { margin:0 auto 9px; color:#f1c985; font-size:11px; font-weight:700; letter-spacing:.1em; }
 
 .date-caption { display:block; margin-top:5px; color:#a56878; font-size:10px; font-weight:700; letter-spacing:.12em; }
+
+
+/* Page 1 viewport fit: use the full visible mobile viewport instead of letterboxing
+   the 9:16 artwork. On portrait phones this trims a little from the left/right
+   edges so the cover reaches all four screen edges without a blank strip. */
+.app-shell.cover-active {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  max-height:100dvh;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  align-items:stretch;
+  justify-content:stretch;
+}
+.app-shell.cover-active .stage {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  flex:none;
+  margin:0;
+  padding:0;
+  align-items:stretch;
+  justify-content:stretch;
+}
+.app-shell.cover-active .screen.screen-cover {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  overflow:hidden;
+}
+.app-shell.cover-active .cover-art-frame {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  aspect-ratio:auto;
+  overflow:hidden;
+}
+.app-shell.cover-active .cover-art-image {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+}
+.app-shell.cover-active .cover-open-hitarea {
+  left:7%;
+  top:77%;
+  width:86%;
+  height:12%;
+}
+
+/* Keep the original, uncropped portrait composition on larger screens and
+   short landscape viewports; blurred artwork fills the surrounding area. */
+@media (min-width:700px), (orientation:landscape) and (max-height:520px) {
+  .app-shell.cover-active .screen.screen-cover {
+    align-items:center;
+    justify-content:center;
+  }
+  .app-shell.cover-active .cover-art-frame {
+    position:relative;
+    inset:auto;
+    width:min(100vw, calc(100dvh * 0.5628));
+    height:auto;
+    max-height:100dvh;
+    aspect-ratio:941 / 1672;
+  }
+  .app-shell.cover-active .cover-art-image {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .app-shell.cover-active .cover-open-hitarea {
+    left:10.9%;
+    top:77.1%;
+    width:78%;
+    height:9.5%;
+  }
+}
