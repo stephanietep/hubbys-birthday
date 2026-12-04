@@ -293,3 +293,58 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
     height:9.5%;
   }
 }
+
+/* Page 1 CTA: gentle glow + passing highlight on the artwork's printed button. */
+.app-shell.cover-active .cover-open-hitarea {
+  transition:transform .18s ease, background-color .2s ease;
+  isolation:isolate;
+}
+.app-shell.cover-active .cover-open-hitarea::before,
+.app-shell.cover-active .cover-open-hitarea::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+.app-shell.cover-active .cover-open-hitarea::before {
+  inset:-4px;
+  border:2px solid rgba(255,238,190,.78);
+  border-radius:999px;
+  box-shadow:0 0 12px rgba(255,218,143,.48), inset 0 0 8px rgba(255,255,255,.16);
+  opacity:.58;
+  animation:coverButtonPulse 2.7s ease-in-out infinite;
+}
+.app-shell.cover-active .cover-open-hitarea::after {
+  top:8%;
+  bottom:8%;
+  left:7%;
+  width:22%;
+  border-radius:999px;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.02) 18%,rgba(255,255,255,.52) 50%,rgba(255,255,255,.02) 82%,transparent 100%);
+  filter:blur(.4px);
+  opacity:0;
+  transform:translateX(-175%) skewX(-22deg);
+  animation:coverButtonShine 4.4s ease-in-out 1.1s infinite;
+}
+.app-shell.cover-active .cover-open-hitarea:hover {
+  background:rgba(255,245,218,.10);
+}
+.app-shell.cover-active .cover-open-hitarea:active {
+  transform:scale(.975);
+  background:rgba(255,245,218,.16);
+}
+@keyframes coverButtonPulse {
+  0%,100% { opacity:.34; transform:scale(.985); box-shadow:0 0 8px rgba(255,218,143,.30), inset 0 0 5px rgba(255,255,255,.10); }
+  50% { opacity:.92; transform:scale(1.012); box-shadow:0 0 19px rgba(255,218,143,.72), inset 0 0 10px rgba(255,255,255,.26); }
+}
+@keyframes coverButtonShine {
+  0%,20% { opacity:0; transform:translateX(-175%) skewX(-22deg); }
+  27% { opacity:.78; }
+  42% { opacity:0; transform:translateX(460%) skewX(-22deg); }
+  100% { opacity:0; transform:translateX(460%) skewX(-22deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-shell.cover-active .cover-open-hitarea { transition:none; }
+  .app-shell.cover-active .cover-open-hitarea::before,
+  .app-shell.cover-active .cover-open-hitarea::after { animation:none !important; }
+  .app-shell.cover-active .cover-open-hitarea::before { opacity:.48; }
+}
