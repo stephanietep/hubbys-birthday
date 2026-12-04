@@ -70,31 +70,14 @@
         </div>
       </section>
 
-      <!-- 3. Four reasons: full-screen interactive Bubu & Dudu scene. -->
+      <!-- 3. Four reasons: the original full-page Bubu & Dudu artwork, with the balloon area cleared for live HTML balloons. -->
       <section class="screen screen-reasons-custom" data-step="2" lang="en" aria-labelledby="reasonsTitle" hidden>
-        <div class="reasons-custom-frame" id="reasonsPageFrame">
-          <div class="reasons-stars" aria-hidden="true"></div>
-          <svg class="reasons-string-lights" viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <filter id="reasonsBulbGlow" x="-150%" y="-150%" width="400%" height="400%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <path d="M-10 10 C112 60 184 22 286 40 S518 60 710 10" fill="none" stroke="#f5d18a" stroke-width="3" stroke-linecap="round"/>
-            <g fill="#ffe5a8" filter="url(#reasonsBulbGlow)">
-              <circle cx="34" cy="38" r="8"/><circle cx="120" cy="60" r="8"/><circle cx="205" cy="50" r="8"/>
-              <circle cx="495" cy="50" r="8"/><circle cx="585" cy="60" r="8"/><circle cx="672" cy="38" r="8"/>
-            </g>
-            <g fill="#fff8df"><circle cx="34" cy="38" r="3.5"/><circle cx="120" cy="60" r="3.5"/><circle cx="205" cy="50" r="3.5"/><circle cx="495" cy="50" r="3.5"/><circle cx="585" cy="60" r="3.5"/><circle cx="672" cy="38" r="3.5"/></g>
-          </svg>
+        <div class="reasons-custom-frame reasons-art-frame" id="reasonsPageFrame">
+          <img class="reasons-page-image" src="assets/scene-reasons-page3-empty.webp" alt="Bubu and Dudu together beneath the words Four Reasons I Love You, surrounded by a navy starry sky, string lights and lavender clouds." width="839" height="1875" loading="lazy">
+          <h2 class="visually-hidden" id="reasonsTitle">Four Reasons I Love You</h2>
+          <p class="visually-hidden">Tap each balloon to see why I’m so grateful for you.</p>
 
-          <header class="reasons-heading">
-            <h2 id="reasonsTitle">Four Reasons<br><em>I Love You ♡</em></h2>
-            <p>Tap each balloon to see why I'm so grateful for you ♡</p>
-          </header>
-
-          <div class="reason-balloon-grid" id="balloonGrid" aria-label="Four reasons from Bubu">
+          <div class="reason-balloon-grid full-art-balloon-layer" id="balloonGrid" aria-label="Four reasons from Bubu">
             <button class="balloon balloon-pink" data-reason="heart" type="button" aria-label="Open the note about your heart">
               <span class="balloon-symbol" aria-hidden="true">♡</span><span class="balloon-label">Your Heart</span>
               <span class="balloon-bow" aria-hidden="true"></span><span class="balloon-burst" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>·</i><i>✦</i><i>·</i></span>
@@ -113,12 +96,8 @@
             </button>
           </div>
 
-          <div class="reasons-couple-art" aria-hidden="true">
-            <img src="assets/scene-reasons-couple.webp" alt="" width="760" height="491" loading="lazy">
-          </div>
-          <div class="reasons-clouds" aria-hidden="true"></div>
-
-          <button class="reasons-next-button" id="reasonsNextHitarea" type="button">Continue ♡</button>
+          <!-- The printed Continue button remains part of the original illustration; this transparent hit target makes it functional. -->
+          <button class="reasons-next-hitarea" id="reasonsNextHitarea" type="button" aria-label="Continue to the letter"></button>
 
           <div class="reason-overlay" id="reasonOverlay" hidden>
             <div class="reason-card" id="reasonCard" lang="id" role="dialog" aria-modal="true" aria-labelledby="reasonTitle" aria-describedby="reasonCopy" tabindex="-1">

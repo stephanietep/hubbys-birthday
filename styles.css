@@ -1170,3 +1170,95 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
     radial-gradient(ellipse 60% 48% at 72% 78%,rgba(105,73,148,.16),transparent 100%),
     linear-gradient(145deg,#f7eaff 0%,#d9c0f1 64%,#c2a4e4 100%) !important;
 }
+
+
+/* PAGE 3: retain the original Bubu & Dudu full-page artwork; only the four balloons are live HTML elements. */
+.app-shell.reasons-active .reasons-art-frame {
+  position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+  overflow:hidden !important; isolation:isolate !important; background:#142548 !important;
+}
+.reasons-art-frame::before { display:none !important; }
+.reasons-art-frame .reasons-page-image {
+  position:absolute !important; inset:0 !important; z-index:0 !important;
+  display:block !important; width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:center center !important;
+  user-select:none; -webkit-user-drag:none;
+}
+#balloonGrid.full-art-balloon-layer {
+  position:absolute !important; z-index:5 !important; inset:0 !important;
+  display:block !important; width:100% !important; height:100% !important;
+  left:0 !important; top:0 !important; transform:none !important;
+  pointer-events:none !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon {
+  position:absolute !important; display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important; gap:4px !important;
+  min-height:0 !important; margin:0 !important; padding:8px 8px 12px !important;
+  border:3px solid rgba(255,255,255,.90) !important; border-radius:50% !important;
+  color:#4b2d3a !important; text-align:center !important;
+  box-shadow:inset 8px 7px 16px rgba(255,255,255,.62), inset -9px -12px 18px rgba(72,63,112,.12), 0 8px 18px rgba(7,13,34,.16) !important;
+  cursor:pointer !important; pointer-events:auto !important; transform-origin:50% 88% !important;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation; overflow:visible !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon-pink { left:10.8% !important; top:24.5% !important; width:38.5% !important; height:16.1% !important; background:radial-gradient(ellipse at 29% 20%,rgba(255,255,255,.97) 0 3%,transparent 4%),linear-gradient(145deg,#ffd9e3 0%,#f5afc1 62%,#e999b1 100%) !important; border-color:#d9829c !important; }
+#balloonGrid.full-art-balloon-layer .balloon-gold { left:50.4% !important; top:24.4% !important; width:38.5% !important; height:16.1% !important; background:radial-gradient(ellipse at 29% 20%,rgba(255,255,255,.97) 0 3%,transparent 4%),linear-gradient(145deg,#fff3c7 0%,#f5d389 62%,#e9bc6c 100%) !important; border-color:#d5a04f !important; }
+#balloonGrid.full-art-balloon-layer .balloon-blue { left:6.3% !important; top:40.6% !important; width:41.2% !important; height:16.2% !important; background:radial-gradient(ellipse at 29% 20%,rgba(255,255,255,.97) 0 3%,transparent 4%),linear-gradient(145deg,#e0f0ff 0%,#b8d2f0 62%,#99bce5 100%) !important; border-color:#7ea7d8 !important; }
+#balloonGrid.full-art-balloon-layer .balloon-lilac { left:52.1% !important; top:40.6% !important; width:41.2% !important; height:16.2% !important; background:radial-gradient(ellipse at 29% 20%,rgba(255,255,255,.97) 0 3%,transparent 4%),linear-gradient(145deg,#f6e9ff 0%,#d8c0f0 62%,#c3a6e6 100%) !important; border-color:#aa86d1 !important; }
+#balloonGrid.full-art-balloon-layer .balloon-symbol { display:block !important; margin:0 !important; font-size:clamp(18px,4.5vw,27px) !important; line-height:1 !important; color:rgba(83,48,66,.86) !important; }
+#balloonGrid.full-art-balloon-layer .balloon-label { display:block !important; max-width:100% !important; font-family:var(--serif) !important; font-style:italic !important; font-size:clamp(13px,3.4vw,17px) !important; font-weight:700 !important; line-height:1.12 !important; text-align:center !important; color:#4b2d3a !important; }
+#balloonGrid.full-art-balloon-layer .balloon::before {
+  content:"" !important; position:absolute !important; top:11% !important; left:13% !important; bottom:auto !important;
+  width:18% !important; height:10% !important; border:0 !important; border-radius:50% !important;
+  background:rgba(255,255,255,.70) !important; filter:blur(1px); transform:rotate(-35deg) !important;
+  clip-path:ellipse(48% 40% at 50% 50%) !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon::after {
+  content:"" !important; position:absolute !important; left:50% !important; top:calc(100% - 1px) !important; bottom:auto !important;
+  width:1.5px !important; height:clamp(52px,7.8vh,82px) !important;
+  background:linear-gradient(rgba(255,240,213,.9),rgba(255,227,190,.16)) !important;
+  border:0 !important; border-radius:0 !important; clip-path:none !important;
+  transform:translateX(-50%) !important; z-index:-1 !important; pointer-events:none !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon:nth-child(1)::after { transform:translateX(-50%) rotate(12deg) !important; }
+#balloonGrid.full-art-balloon-layer .balloon:nth-child(2)::after { transform:translateX(-50%) rotate(-12deg) !important; }
+#balloonGrid.full-art-balloon-layer .balloon-bow {
+  position:absolute !important; z-index:3 !important; left:50% !important; bottom:-8px !important;
+  width:30px !important; height:14px !important; transform:translateX(-50%) !important;
+  border-radius:50% !important; pointer-events:none !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon-bow::before,
+#balloonGrid.full-art-balloon-layer .balloon-bow::after {
+  content:"" !important; position:absolute !important; top:1px !important; width:14px !important; height:11px !important;
+  border:1.5px solid rgba(255,255,255,.7) !important; border-radius:70% 30% 70% 30% !important; background:inherit !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon-bow::before { left:0 !important; transform:rotate(24deg) !important; }
+#balloonGrid.full-art-balloon-layer .balloon-bow::after { right:0 !important; transform:scaleX(-1) rotate(24deg) !important; }
+#balloonGrid.full-art-balloon-layer .balloon-pink .balloon-bow { background:#f1a8bc !important; }
+#balloonGrid.full-art-balloon-layer .balloon-gold .balloon-bow { background:#efc978 !important; }
+#balloonGrid.full-art-balloon-layer .balloon-blue .balloon-bow { background:#a9c9ee !important; }
+#balloonGrid.full-art-balloon-layer .balloon-lilac .balloon-bow { background:#cba9e8 !important; }
+#balloonGrid.full-art-balloon-layer .balloon:active { filter:brightness(.98) !important; transform:scale(.97) !important; }
+#balloonGrid.full-art-balloon-layer .balloon.pop-fly { z-index:10 !important; animation:reasonBalloonPop .88s cubic-bezier(.18,.75,.24,1) forwards !important; }
+#balloonGrid.full-art-balloon-layer .balloon.popped { visibility:hidden !important; pointer-events:none !important; }
+/* Original artwork already contains the heading, clouds, characters and visible Continue button. */
+.reasons-art-frame .reasons-heading,
+.reasons-art-frame .reasons-stars,
+.reasons-art-frame .reasons-string-lights,
+.reasons-art-frame .reasons-couple-art,
+.reasons-art-frame .reasons-clouds,
+.reasons-art-frame .reasons-next-button { display:none !important; }
+.reasons-next-hitarea {
+  position:absolute !important; z-index:9 !important; left:18% !important; top:82.5% !important;
+  width:64% !important; height:8.5% !important; padding:0 !important; border:0 !important;
+  border-radius:999px !important; background:transparent !important; color:transparent !important;
+  cursor:pointer !important; touch-action:manipulation !important; -webkit-tap-highlight-color:transparent;
+}
+.reasons-next-hitarea:focus-visible { outline:3px solid #fff4d4 !important; outline-offset:4px !important; }
+.reason-overlay { position:absolute !important; z-index:30 !important; inset:0 !important; display:grid !important; place-items:center !important; padding:20px !important; }
+.reason-overlay[hidden] { display:none !important; }
+#reasonCard.reason-card { width:min(100%,390px) !important; max-height:min(68dvh,520px) !important; overflow:auto !important; margin:0 !important; }
+@media (max-width:380px) {
+  #balloonGrid.full-art-balloon-layer .balloon-label { font-size:clamp(12px,3.4vw,14px) !important; }
+  #balloonGrid.full-art-balloon-layer .balloon-symbol { font-size:clamp(16px,4.6vw,21px) !important; }
+  #reasonCard.reason-card { max-height:64dvh !important; padding:24px 17px 16px !important; }
+}
