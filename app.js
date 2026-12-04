@@ -33,6 +33,7 @@
     currentStep = requestedStep;
     appShell.classList.toggle('cover-active', currentStep === 0);
     appShell.classList.toggle('wish-active', currentStep === 1);
+    appShell.classList.toggle('reasons-active', currentStep === 2);
     screens.forEach((screen, i) => {
       const active = i === currentStep;
       screen.hidden = !active;
@@ -108,8 +109,7 @@
   nextButton.addEventListener('click', () => showStep(currentStep + 1));
   document.getElementById('replayButton').addEventListener('click', () => {
     resetWish();
-    document.querySelectorAll('.balloon').forEach(b => { b.classList.remove('used', 'pop-fly', 'popped'); b.disabled = false; b.removeAttribute('aria-hidden'); });
-    document.getElementById('reasonCard').hidden = true;
+    resetReasons();
     showStep(0);
   });
   document.addEventListener('keydown', event => {
@@ -368,10 +368,36 @@
     }
   };
   const reasonCard = document.getElementById('reasonCard');
-  const balloons = [...document.querySelectorAll('.balloon')];
+  const balloons = [...document.querySelectorAll('.reasons-balloon-layer .balloon')];
+  const balloonPatches = [...document.querySelectorAll('.balloon-clear-patch')];
+  const reasonsNextHitarea = document.getElementById('reasonsNextHitarea');
+  const reasonsNextStatus = document.getElementById('reasonsNextStatus');
+
+  function updateReasonsContinue() {
+    const allPopped = balloons.every(item => item.classList.contains('popped'));
+    reasonsNextHitarea.disabled = !allPopped;
+    reasonsNextHitarea.classList.toggle('ready', allPopped);
+    reasonsNextStatus.hidden = !allPopped;
+    if (allPopped) reasonsNextHitarea.setAttribute('aria-label', 'Continue to the letter');
+  }
+
+  function resetReasons() {
+    balloons.forEach(balloon => {
+      balloon.classList.remove('pop-fly', 'popped');
+      balloon.disabled = false;
+      balloon.removeAttribute('aria-hidden');
+    });
+    balloonPatches.forEach(patch => patch.classList.remove('active'));
+    reasonCard.hidden = true;
+    reasonsNextHitarea.disabled = true;
+    reasonsNextHitarea.classList.remove('ready');
+    reasonsNextStatus.hidden = true;
+  }
+
   balloons.forEach(balloon => {
     balloon.addEventListener('click', () => {
-      const reason = reasons[balloon.dataset.reason];
+      const key = balloon.dataset.reason;
+      const reason = reasons[key];
       if (!reason || balloon.classList.contains('pop-fly') || balloon.classList.contains('popped')) return;
 
       document.getElementById('reasonIcon').textContent = reason.icon;
@@ -379,22 +405,33 @@
       document.getElementById('reasonCopy').textContent = reason.copy;
       reasonCard.hidden = false;
 
-      // Remove the pressed balloon from both pointer and assistive-technology navigation.
+      // The small star-sky patch hides the printed balloon in the full-page art.
+      // The HTML balloon then pops and floats away above it.
+      const patch = document.getElementById(`patch-${key}`);
+      if (patch) patch.classList.add('active');
       balloon.disabled = true;
       balloon.setAttribute('aria-hidden', 'true');
       balloon.classList.add('pop-fly');
       reasonCard.focus({ preventScroll: true });
 
       balloon.addEventListener('animationend', event => {
-        if (event.animationName === 'balloonPopFly') balloon.classList.add('popped');
+        if (event.animationName === 'balloonPopFly') {
+          balloon.classList.add('popped');
+          updateReasonsContinue();
+        }
       }, { once: true });
     });
   });
+
   document.getElementById('closeReason').addEventListener('click', () => {
     reasonCard.hidden = true;
     // The popped balloon stays gone; the remaining balloons can still be opened.
     const nextBalloon = balloons.find(item => !item.classList.contains('popped') && !item.classList.contains('pop-fly'));
     if (nextBalloon) nextBalloon.focus({ preventScroll: true });
+    else if (!reasonsNextHitarea.disabled) reasonsNextHitarea.focus({ preventScroll: true });
+  });
+  reasonsNextHitarea.addEventListener('click', () => {
+    if (!reasonsNextHitarea.disabled) showStep(3);
   });
 
   // Letter dialog.
