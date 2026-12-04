@@ -344,41 +344,48 @@
   });
   window.addEventListener('pagehide', stopWishMicrophone);
 
-  // Each balloon pops, floats away, and reveals one personal note in Indonesian.
+  // Page 3: interactive balloons reveal personal Indonesian notes.
   const reasons = {
     heart: {
       icon: '♡',
       title: 'Hatimu yang penuh perhatian',
-      copy: 'Aku suka caramu memperhatikan hal-hal kecil. Kamu sering tahu kapan aku butuh ditemani, didengarkan, atau sekadar dipeluk. Hal sederhana seperti itu selalu membuatku merasa disayang.'
+      copy: 'Aku suka caramu memperhatikan hal-hal kecil. Kamu sering tahu kapan aku butuh ditemani, didengarkan, atau sekadar dipeluk. Perhatian sederhana seperti itu selalu membuatku merasa dicintai.'
     },
     patience: {
       icon: '✿',
       title: 'Kesabaranmu',
-      copy: 'Terima kasih sudah sabar menghadapi segala mood dan sisi rumitku. Kamu selalu berusaha memahami, bahkan saat aku sulit dimengerti.'
+      copy: 'Terima kasih sudah sabar menghadapi segala mood dan sisi rumitku. Kamu selalu berusaha memahami, bahkan saat aku sendiri sulit menjelaskan apa yang kurasakan.'
     },
     support: {
       icon: '✧',
       title: 'Dukunganmu',
-      copy: 'Kamu selalu mendukung langkah dan impianku. Rasanya lebih berani menjalani banyak hal karena tahu kamu ada di sisiku.'
+      copy: 'Kamu selalu mendukung langkah dan impianku. Aku merasa lebih berani mencoba banyak hal karena tahu kamu ada di sisiku, menyemangati dan percaya padaku.'
     },
     kindness: {
       icon: '♡',
       title: 'Kemurahan hatimu',
-      copy: 'Aku kagum melihat caramu berbagi dan menolong dengan tulus, bahkan saat tidak ada yang memintamu. Kamu tidak pelit waktu, perhatian, atau tenaga untuk orang-orang yang membutuhkan. Kemurahan hatimu membuat orang di sekitarmu merasa diperhatikan dan berarti.'
+      copy: 'Aku kagum melihat caramu berbagi dan menolong dengan tulus, bahkan tanpa diminta atau mengharapkan balasan. Kamu tidak pelit waktu, perhatian, maupun tenaga untuk orang-orang di sekitarmu. Kemurahan hatimu membuat mereka merasa diperhatikan dan berarti.'
     }
   };
+  const reasonOverlay = document.getElementById('reasonOverlay');
   const reasonCard = document.getElementById('reasonCard');
-  const balloons = [...document.querySelectorAll('.reasons-balloon-layer .balloon')];
-  const balloonPatches = [...document.querySelectorAll('.balloon-clear-patch')];
-  const reasonsNextHitarea = document.getElementById('reasonsNextHitarea');
-  const reasonsNextStatus = document.getElementById('reasonsNextStatus');
+  const balloons = [...document.querySelectorAll('.reason-balloon-grid .balloon')];
+  const reasonsNextButton = document.getElementById('reasonsNextHitarea');
+  const closeReasonButtons = [document.getElementById('closeReason'), document.getElementById('closeReasonBottom')];
 
-  function updateReasonsContinue() {
-    const allPopped = balloons.every(item => item.classList.contains('popped'));
-    reasonsNextHitarea.disabled = !allPopped;
-    reasonsNextHitarea.classList.toggle('ready', allPopped);
-    reasonsNextStatus.hidden = !allPopped;
-    if (allPopped) reasonsNextHitarea.setAttribute('aria-label', 'Continue to the letter');
+  function closeReasonMessage(returnFocus = true) {
+    reasonOverlay.hidden = true;
+    if (!returnFocus) return;
+    const nextBalloon = balloons.find(item => !item.classList.contains('popped') && !item.classList.contains('pop-fly'));
+    (nextBalloon || reasonsNextButton).focus({ preventScroll: true });
+  }
+
+  function openReasonMessage(reason) {
+    document.getElementById('reasonIcon').textContent = reason.icon;
+    document.getElementById('reasonTitle').textContent = reason.title;
+    document.getElementById('reasonCopy').textContent = reason.copy;
+    reasonOverlay.hidden = false;
+    document.getElementById('closeReason').focus({ preventScroll: true });
   }
 
   function resetReasons() {
@@ -387,51 +394,40 @@
       balloon.disabled = false;
       balloon.removeAttribute('aria-hidden');
     });
-    balloonPatches.forEach(patch => patch.classList.remove('active'));
-    reasonCard.hidden = true;
-    reasonsNextHitarea.disabled = true;
-    reasonsNextHitarea.classList.remove('ready');
-    reasonsNextStatus.hidden = true;
+    reasonOverlay.hidden = true;
   }
 
   balloons.forEach(balloon => {
     balloon.addEventListener('click', () => {
-      const key = balloon.dataset.reason;
-      const reason = reasons[key];
+      const reason = reasons[balloon.dataset.reason];
       if (!reason || balloon.classList.contains('pop-fly') || balloon.classList.contains('popped')) return;
 
-      document.getElementById('reasonIcon').textContent = reason.icon;
-      document.getElementById('reasonTitle').textContent = reason.title;
-      document.getElementById('reasonCopy').textContent = reason.copy;
-      reasonCard.hidden = false;
-
-      // The small star-sky patch hides the printed balloon in the full-page art.
-      // The HTML balloon then pops and floats away above it.
-      const patch = document.getElementById(`patch-${key}`);
-      if (patch) patch.classList.add('active');
       balloon.disabled = true;
-      balloon.setAttribute('aria-hidden', 'true');
       balloon.classList.add('pop-fly');
-      reasonCard.focus({ preventScroll: true });
+      openReasonMessage(reason);
 
+      const finishPop = () => {
+        balloon.classList.add('popped');
+        balloon.classList.remove('pop-fly');
+      };
       balloon.addEventListener('animationend', event => {
-        if (event.animationName === 'balloonPopFly') {
-          balloon.classList.add('popped');
-          updateReasonsContinue();
-        }
+        if (event.animationName === 'reasonBalloonPop') finishPop();
       }, { once: true });
+      window.setTimeout(finishPop, 1050);
     });
   });
 
-  document.getElementById('closeReason').addEventListener('click', () => {
-    reasonCard.hidden = true;
-    // The popped balloon stays gone; the remaining balloons can still be opened.
-    const nextBalloon = balloons.find(item => !item.classList.contains('popped') && !item.classList.contains('pop-fly'));
-    if (nextBalloon) nextBalloon.focus({ preventScroll: true });
-    else if (!reasonsNextHitarea.disabled) reasonsNextHitarea.focus({ preventScroll: true });
+  closeReasonButtons.forEach(button => button.addEventListener('click', () => closeReasonMessage(true)));
+  reasonOverlay.addEventListener('click', event => {
+    if (event.target === reasonOverlay) closeReasonMessage(true);
   });
-  reasonsNextHitarea.addEventListener('click', () => {
-    if (!reasonsNextHitarea.disabled) showStep(3);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !reasonOverlay.hidden) closeReasonMessage(true);
+  });
+  reasonsNextButton.addEventListener('click', () => {
+    // Continue is intentionally available at any time; opening all four balloons is optional.
+    closeReasonMessage(false);
+    showStep(3);
   });
 
   // Letter dialog.

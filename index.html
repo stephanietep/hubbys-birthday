@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -70,42 +70,65 @@
         </div>
       </section>
 
-      <!-- 3. Four reasons: full-screen illustrated page matching the cover and wish screens. -->
-      <section class="screen screen-reasons-art" data-step="2" lang="en" aria-labelledby="reasonsTitle" hidden>
-        <div class="reasons-page-frame" id="reasonsPageFrame">
-          <img class="reasons-page-image" src="assets/scene-reasons-page3.webp" alt="Bubu and Dudu beneath four pastel balloons in a starry navy birthday scene." width="839" height="1875" loading="lazy">
-          <h2 class="visually-hidden" id="reasonsTitle">Four Reasons I Love You</h2>
-          <p class="visually-hidden">Tap each balloon to see why I’m so grateful for you.</p>
+      <!-- 3. Four reasons: full-screen interactive Bubu & Dudu scene. -->
+      <section class="screen screen-reasons-custom" data-step="2" lang="en" aria-labelledby="reasonsTitle" hidden>
+        <div class="reasons-custom-frame" id="reasonsPageFrame">
+          <div class="reasons-stars" aria-hidden="true"></div>
+          <svg class="reasons-string-lights" viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="reasonsBulbGlow" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M-10 10 C112 60 184 22 286 40 S518 60 710 10" fill="none" stroke="#f5d18a" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#ffe5a8" filter="url(#reasonsBulbGlow)">
+              <circle cx="34" cy="38" r="8"/><circle cx="120" cy="60" r="8"/><circle cx="205" cy="50" r="8"/>
+              <circle cx="495" cy="50" r="8"/><circle cx="585" cy="60" r="8"/><circle cx="672" cy="38" r="8"/>
+            </g>
+            <g fill="#fff8df"><circle cx="34" cy="38" r="3.5"/><circle cx="120" cy="60" r="3.5"/><circle cx="205" cy="50" r="3.5"/><circle cx="495" cy="50" r="3.5"/><circle cx="585" cy="60" r="3.5"/><circle cx="672" cy="38" r="3.5"/></g>
+          </svg>
 
-          <div class="balloon-clear-patch patch-heart" id="patch-heart" aria-hidden="true"></div>
-          <div class="balloon-clear-patch patch-patience" id="patch-patience" aria-hidden="true"></div>
-          <div class="balloon-clear-patch patch-support" id="patch-support" aria-hidden="true"></div>
-          <div class="balloon-clear-patch patch-kindness" id="patch-kindness" aria-hidden="true"></div>
+          <header class="reasons-heading">
+            <h2 id="reasonsTitle">Four Reasons<br><em>I Love You ♡</em></h2>
+            <p>Tap each balloon to see why I'm so grateful for you ♡</p>
+          </header>
 
-          <div class="reasons-balloon-layer" id="balloonGrid" aria-label="Four reasons from Bubu">
-            <button class="balloon" data-reason="heart" type="button" aria-label="Open the note about your heart">
-              <span class="balloon-pop-visual balloon-pink" aria-hidden="true"><span class="balloon-symbol">♡</span><span class="balloon-label">Your Heart</span></span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+          <div class="reason-balloon-grid" id="balloonGrid" aria-label="Four reasons from Bubu">
+            <button class="balloon balloon-pink" data-reason="heart" type="button" aria-label="Open the note about your heart">
+              <span class="balloon-symbol" aria-hidden="true">♡</span><span class="balloon-label">Your Heart</span>
+              <span class="balloon-bow" aria-hidden="true"></span><span class="balloon-burst" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>·</i><i>✦</i><i>·</i></span>
             </button>
-            <button class="balloon" data-reason="patience" type="button" aria-label="Open the note about your patience">
-              <span class="balloon-pop-visual balloon-gold" aria-hidden="true"><span class="balloon-symbol">✿</span><span class="balloon-label">Your Patience</span></span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+            <button class="balloon balloon-gold" data-reason="patience" type="button" aria-label="Open the note about your patience">
+              <span class="balloon-symbol" aria-hidden="true">✿</span><span class="balloon-label">Your Patience</span>
+              <span class="balloon-bow" aria-hidden="true"></span><span class="balloon-burst" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>·</i><i>✦</i><i>·</i></span>
             </button>
-            <button class="balloon" data-reason="support" type="button" aria-label="Open the note about your support">
-              <span class="balloon-pop-visual balloon-blue" aria-hidden="true"><span class="balloon-symbol">✧</span><span class="balloon-label">Your Support</span></span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+            <button class="balloon balloon-blue" data-reason="support" type="button" aria-label="Open the note about your support">
+              <span class="balloon-symbol" aria-hidden="true">✧</span><span class="balloon-label">Your Support</span>
+              <span class="balloon-bow" aria-hidden="true"></span><span class="balloon-burst" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>·</i><i>✦</i><i>·</i></span>
             </button>
-            <button class="balloon" data-reason="kindness" type="button" aria-label="Open the note about your generous heart">
-              <span class="balloon-pop-visual balloon-lilac" aria-hidden="true"><span class="balloon-symbol">♡</span><span class="balloon-label">Your Character</span></span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+            <button class="balloon balloon-lilac" data-reason="kindness" type="button" aria-label="Open the note about your character and generosity">
+              <span class="balloon-symbol" aria-hidden="true">♡</span><span class="balloon-label">Your Character</span>
+              <span class="balloon-bow" aria-hidden="true"></span><span class="balloon-burst" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>·</i><i>✦</i><i>·</i></span>
             </button>
           </div>
 
-          <div class="reason-card" id="reasonCard" lang="id" aria-live="polite" tabindex="-1" hidden>
-            <span class="reason-card-icon" id="reasonIcon" aria-hidden="true">♡</span>
-            <p class="reason-card-title" id="reasonTitle"></p>
-            <p class="reason-card-copy" id="reasonCopy"></p>
-            <button class="text-button" id="closeReason" type="button">Close message</button>
+          <div class="reasons-couple-art" aria-hidden="true">
+            <img src="assets/scene-reasons-couple.webp" alt="" width="760" height="491" loading="lazy">
           </div>
+          <div class="reasons-clouds" aria-hidden="true"></div>
 
-          <button class="reasons-next-hitarea" id="reasonsNextHitarea" type="button" aria-label="Continue to the letter" disabled></button>
-          <p class="reasons-next-status" id="reasonsNextStatus" aria-live="polite" hidden>You've opened all four reasons. Continue when you're ready ♡</p>
+          <button class="reasons-next-button" id="reasonsNextHitarea" type="button">Continue ♡</button>
+
+          <div class="reason-overlay" id="reasonOverlay" hidden>
+            <div class="reason-card" id="reasonCard" lang="id" role="dialog" aria-modal="true" aria-labelledby="reasonTitle" aria-describedby="reasonCopy" tabindex="-1">
+              <button class="reason-card-close" id="closeReason" type="button" aria-label="Close message">×</button>
+              <span class="reason-card-icon" id="reasonIcon" aria-hidden="true">♡</span>
+              <p class="reason-card-title" id="reasonTitle"></p>
+              <p class="reason-card-copy" id="reasonCopy"></p>
+              <button class="text-button" id="closeReasonBottom" type="button">Close message ♡</button>
+            </div>
+          </div>
         </div>
       </section>
 
