@@ -90,8 +90,33 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
 .balloon span:last-child { font-size:12px; font-weight:800; letter-spacing:.02em; }
 .balloon-pink { background:#f5b7c4; }.balloon-gold { background:#f2d291; }.balloon-blue { background:#b5cde7; }.balloon-lilac { background:#d0bde8; }
 .reason-card { position:relative; z-index:3; width:min(100%,330px); margin:22px auto 0; padding:19px 20px 16px; border:1px solid rgba(255,255,255,.45); border-radius:21px; color:var(--ink); background:linear-gradient(145deg,#fff8e9,#f8dfc0); box-shadow:0 14px 35px rgba(0,0,0,.28); animation:screenIn .25s ease both; }
-/* Page 3: balloons burst into sparkles, then float up and away when tapped. */
+/* Page 3: standalone Bubu & Dudu artwork sits below the four interactive balloons. */
 .reasons-screen { overflow:visible; }
+.reasons-art-wrap {
+  flex:none;
+  width:min(78%, 250px);
+  height:156px;
+  margin:7px auto 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+.reasons-art {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));
+  animation:float 4s ease-in-out infinite;
+}
+@media (max-height:760px) {
+  .reasons-art-wrap { height:126px; width:min(70%, 220px); margin-top:3px; }
+}
+@media (max-width:380px) {
+  .reasons-art-wrap { height:132px; width:min(76%, 220px); }
+}
+/* Balloons burst into sparkles, then float up and away when tapped. */
 .balloon { transform-origin:50% 88%; will-change:transform,opacity; }
 .balloon-label { font-size:12px; font-weight:800; letter-spacing:.01em; }
 .balloon-sparkles { position:absolute; z-index:4; left:50%; top:50%; width:150%; color:#fff7dc; font-size:14px; letter-spacing:4px; white-space:nowrap; opacity:0; pointer-events:none; transform:translate(-50%,-50%) scale(.25); text-shadow:0 0 9px rgba(255,255,255,.9),0 0 18px rgba(255,226,163,.85); }
