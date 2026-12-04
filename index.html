@@ -70,22 +70,30 @@
         </div>
       </section>
 
-      <!-- 3. Four reasons -->
-      <section class="screen" data-step="2" aria-labelledby="reasonsTitle" hidden>
-        <div class="eyebrow">A FEW THINGS I TREASURE</div>
-        <h2 id="reasonsTitle">Four reasons<br><em>I'm grateful for you.</em></h2>
-        <p class="section-copy">Tap each little balloon. There's a reason inside.</p>
-        <div class="balloon-grid" id="balloonGrid">
-          <button class="balloon balloon-pink" data-reason="heart" type="button"><span class="balloon-symbol">♡</span><span>Your heart</span></button>
-          <button class="balloon balloon-gold" data-reason="patience" type="button"><span class="balloon-symbol">✿</span><span>Your patience</span></button>
-          <button class="balloon balloon-blue" data-reason="support" type="button"><span class="balloon-symbol">✧</span><span>Your support</span></button>
-          <button class="balloon balloon-lilac" data-reason="faith" type="button"><span class="balloon-symbol">＋</span><span>Our faith</span></button>
+      <!-- 3. Four reasons: Indonesian copy and balloons that pop and float away when tapped. -->
+      <section class="screen reasons-screen" data-step="2" lang="id" aria-labelledby="reasonsTitle" hidden>
+        <div class="eyebrow">HAL-HAL YANG AKU SYUKURI</div>
+        <h2 id="reasonsTitle">Empat alasan<br><em>aku bersyukur punya kamu.</em></h2>
+        <p class="section-copy">Tekan setiap balon. Ada satu alasan manis di dalamnya.</p>
+        <div class="balloon-grid" id="balloonGrid" aria-label="Empat balon berisi alasan dari Bubu">
+          <button class="balloon balloon-pink" data-reason="heart" type="button" aria-label="Buka alasan tentang hatimu yang penuh perhatian">
+            <span class="balloon-symbol" aria-hidden="true">♡</span><span class="balloon-label">Your Heart</span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+          </button>
+          <button class="balloon balloon-gold" data-reason="patience" type="button" aria-label="Buka alasan tentang kesabaranmu">
+            <span class="balloon-symbol" aria-hidden="true">✿</span><span class="balloon-label">Your Patience</span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+          </button>
+          <button class="balloon balloon-blue" data-reason="support" type="button" aria-label="Buka alasan tentang dukunganmu">
+            <span class="balloon-symbol" aria-hidden="true">✧</span><span class="balloon-label">Your Support</span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+          </button>
+          <button class="balloon balloon-lilac" data-reason="kindness" type="button" aria-label="Buka alasan tentang kemurahan hatimu">
+            <span class="balloon-symbol" aria-hidden="true">♡</span><span class="balloon-label">Your Character</span><span class="balloon-sparkles" aria-hidden="true">✦　✧　✦</span>
+          </button>
         </div>
-        <div class="reason-card" id="reasonCard" aria-live="polite" hidden>
-          <span class="reason-card-icon" id="reasonIcon">♡</span>
-          <p class="reason-card-title" id="reasonTitle">Your heart</p>
+        <div class="reason-card" id="reasonCard" lang="id" aria-live="polite" tabindex="-1" hidden>
+          <span class="reason-card-icon" id="reasonIcon" aria-hidden="true">♡</span>
+          <p class="reason-card-title" id="reasonTitle"></p>
           <p class="reason-card-copy" id="reasonCopy"></p>
-          <button class="text-button" id="closeReason" type="button">Choose another balloon</button>
+          <button class="text-button" id="closeReason" type="button">Tutup pesan</button>
         </div>
       </section>
 

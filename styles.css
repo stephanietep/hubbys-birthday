@@ -90,6 +90,37 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
 .balloon span:last-child { font-size:12px; font-weight:800; letter-spacing:.02em; }
 .balloon-pink { background:#f5b7c4; }.balloon-gold { background:#f2d291; }.balloon-blue { background:#b5cde7; }.balloon-lilac { background:#d0bde8; }
 .reason-card { position:relative; z-index:3; width:min(100%,330px); margin:22px auto 0; padding:19px 20px 16px; border:1px solid rgba(255,255,255,.45); border-radius:21px; color:var(--ink); background:linear-gradient(145deg,#fff8e9,#f8dfc0); box-shadow:0 14px 35px rgba(0,0,0,.28); animation:screenIn .25s ease both; }
+/* Page 3: balloons burst into sparkles, then float up and away when tapped. */
+.reasons-screen { overflow:visible; }
+.balloon { transform-origin:50% 88%; will-change:transform,opacity; }
+.balloon-label { font-size:12px; font-weight:800; letter-spacing:.01em; }
+.balloon-sparkles { position:absolute; z-index:4; left:50%; top:50%; width:150%; color:#fff7dc; font-size:14px; letter-spacing:4px; white-space:nowrap; opacity:0; pointer-events:none; transform:translate(-50%,-50%) scale(.25); text-shadow:0 0 9px rgba(255,255,255,.9),0 0 18px rgba(255,226,163,.85); }
+.balloon.pop-fly { pointer-events:none; animation:balloonPopFly 1.12s cubic-bezier(.2,.72,.2,1) forwards; }
+.balloon.pop-fly .balloon-sparkles { animation:balloonSparkBurst .65s ease-out .16s both; }
+.balloon.pop-fly::before,
+.balloon.pop-fly::after { opacity:0; transition:opacity .18s ease; }
+.balloon.popped { visibility:hidden; pointer-events:none; }
+@keyframes balloonPopFly {
+  0% { opacity:1; transform:translate3d(0,0,0) scale(1) rotate(0deg); filter:brightness(1); }
+  9% { opacity:1; transform:translate3d(0,-2px,0) scale(1.10) rotate(-4deg); filter:brightness(1.22); }
+  17% { opacity:1; transform:translate3d(0,-4px,0) scale(1.22) rotate(4deg); filter:brightness(1.35); }
+  25% { opacity:.9; transform:translate3d(0,-14px,0) scale(.76) rotate(-5deg); filter:brightness(1.25); }
+  43% { opacity:.82; transform:translate3d(8px,-62px,0) scale(.60) rotate(12deg); }
+  100% { opacity:0; transform:translate3d(30px,-210px,0) scale(.05) rotate(34deg); filter:brightness(1.5); }
+}
+@keyframes balloonSparkBurst {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(-20deg); }
+  35% { opacity:1; transform:translate(-50%,-50%) scale(1.2) rotate(10deg); }
+  100% { opacity:0; transform:translate(-50%,-72%) scale(1.65) rotate(30deg); }
+}
+.reason-card { scroll-margin:18px; }
+.reason-card:focus { outline:none; }
+.reason-card-title { color:#67434c; }
+@media (prefers-reduced-motion:reduce) {
+  .balloon.pop-fly { animation:none; opacity:0; transform:translateY(-80px) scale(.25); }
+  .balloon.pop-fly .balloon-sparkles { animation:none; opacity:.6; }
+}
+
 .reason-card-icon { font-size:26px; color:#d76f85; }.reason-card-title { margin:5px 0 0; font-family:var(--serif); font-size:23px; }.reason-card-copy { margin:8px 0 11px; color:#6d5155; font-size:12px; line-height:1.65; }
 .text-button { border:0; border-bottom:1px solid rgba(85,55,63,.35); padding:3px 0; color:#855363; background:transparent; font-size:11px; font-weight:700; cursor:pointer; }
 /* letter illustration button */

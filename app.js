@@ -17,7 +17,7 @@
   const navLabels = [
     'YOUR LITTLE SURPRISE',
     'MAKE A WISH',
-    'FOUR LITTLE REASONS',
+    'EMPAT ALASAN KECIL',
     'A LETTER FROM BUBU',
     'OUR NEXT CHAPTER',
     'HAPPY BIRTHDAY, DUDU'
@@ -108,7 +108,7 @@
   nextButton.addEventListener('click', () => showStep(currentStep + 1));
   document.getElementById('replayButton').addEventListener('click', () => {
     resetWish();
-    document.querySelectorAll('.balloon').forEach(b => b.classList.remove('used'));
+    document.querySelectorAll('.balloon').forEach(b => { b.classList.remove('used', 'pop-fly', 'popped'); b.disabled = false; b.removeAttribute('aria-hidden'); });
     document.getElementById('reasonCard').hidden = true;
     showStep(0);
   });
@@ -344,28 +344,57 @@
   });
   window.addEventListener('pagehide', stopWishMicrophone);
 
-  // The four balloons reveal one short, personal note each.
+  // Each balloon pops, floats away, and reveals one personal note in Indonesian.
   const reasons = {
-    heart: { icon: '♡', title: 'Your heart', copy: 'I love how much you care, and how you make the people around you feel important.' },
-    patience: { icon: '✿', title: 'Your patience', copy: 'Thank you for being patient with me, even on the days when I am a little difficult.' },
-    support: { icon: '✧', title: 'Your support', copy: 'You keep showing up in the little things. That means more to me than you know.' },
-    faith: { icon: '＋', title: 'Our faith', copy: 'I am grateful that we get to keep God at the center of the life we are building.' }
+    heart: {
+      icon: '♡',
+      title: 'Hatimu yang penuh perhatian',
+      copy: 'Aku suka caramu memperhatikan hal-hal kecil. Kamu sering tahu kapan aku butuh ditemani, didengarkan, atau sekadar dipeluk. Hal sederhana seperti itu selalu membuatku merasa disayang.'
+    },
+    patience: {
+      icon: '✿',
+      title: 'Kesabaranmu',
+      copy: 'Terima kasih sudah sabar menghadapi segala mood dan sisi rumitku. Kamu selalu berusaha memahami, bahkan saat aku sulit dimengerti.'
+    },
+    support: {
+      icon: '✧',
+      title: 'Dukunganmu',
+      copy: 'Kamu selalu mendukung langkah dan impianku. Rasanya lebih berani menjalani banyak hal karena tahu kamu ada di sisiku.'
+    },
+    kindness: {
+      icon: '♡',
+      title: 'Kemurahan hatimu',
+      copy: 'Aku kagum melihat caramu berbagi dan menolong dengan tulus, bahkan saat tidak ada yang memintamu. Kamu tidak pelit waktu, perhatian, atau tenaga untuk orang-orang yang membutuhkan. Kemurahan hatimu membuat orang di sekitarmu merasa diperhatikan dan berarti.'
+    }
   };
   const reasonCard = document.getElementById('reasonCard');
-  document.querySelectorAll('.balloon').forEach(balloon => {
+  const balloons = [...document.querySelectorAll('.balloon')];
+  balloons.forEach(balloon => {
     balloon.addEventListener('click', () => {
       const reason = reasons[balloon.dataset.reason];
-      if (!reason) return;
+      if (!reason || balloon.classList.contains('pop-fly') || balloon.classList.contains('popped')) return;
+
       document.getElementById('reasonIcon').textContent = reason.icon;
       document.getElementById('reasonTitle').textContent = reason.title;
       document.getElementById('reasonCopy').textContent = reason.copy;
       reasonCard.hidden = false;
-      document.querySelectorAll('.balloon').forEach(item => item.classList.toggle('selected', item === balloon));
+
+      // Remove the pressed balloon from both pointer and assistive-technology navigation.
+      balloon.disabled = true;
+      balloon.setAttribute('aria-hidden', 'true');
+      balloon.classList.add('pop-fly');
+      reasonCard.focus({ preventScroll: true });
+
+      balloon.addEventListener('animationend', event => {
+        if (event.animationName === 'balloonPopFly') balloon.classList.add('popped');
+      }, { once: true });
     });
   });
   document.getElementById('closeReason').addEventListener('click', () => {
     reasonCard.hidden = true;
-    document.querySelectorAll('.balloon').forEach(item => item.classList.remove('selected'));
+    // The popped balloon stays gone; the remaining balloons can still be opened.
+    const nextBalloon = balloons.find(item => !item.classList.contains('popped') && !item.classList.contains('pop-fly'));
+    if (nextBalloon) nextBalloon.focus({ preventScroll: true });
   });
 
   // Letter dialog.
