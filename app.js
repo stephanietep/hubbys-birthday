@@ -14,6 +14,29 @@
   let touchStartX = 0;
   let touchStartY = 0;
 
+  // Use the live visual viewport so Page 3 fits the visible phone area,
+  // including changes when the mobile browser address bar expands/collapses.
+  function syncReasonsViewport() {
+    const viewport = window.visualViewport;
+    const width = viewport && viewport.width ? viewport.width : window.innerWidth;
+    const height = viewport && viewport.height ? viewport.height : window.innerHeight;
+    const widthValue = `${Math.round(width * 100) / 100}px`;
+    const heightValue = `${Math.round(height * 100) / 100}px`;
+    document.documentElement.style.setProperty('--reasons-viewport-width', widthValue);
+    document.documentElement.style.setProperty('--reasons-viewport-height', heightValue);
+    appShell.style.setProperty('--reasons-viewport-width', widthValue);
+    appShell.style.setProperty('--reasons-viewport-height', heightValue);
+  }
+
+  window.addEventListener('resize', () => {
+    if (currentStep === 2) syncReasonsViewport();
+  }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      if (currentStep === 2) syncReasonsViewport();
+    }, { passive: true });
+  }
+
   const navLabels = [
     'YOUR LITTLE SURPRISE',
     'MAKE A WISH',
@@ -34,6 +57,11 @@
     appShell.classList.toggle('cover-active', currentStep === 0);
     appShell.classList.toggle('wish-active', currentStep === 1);
     appShell.classList.toggle('reasons-active', currentStep === 2);
+    document.documentElement.classList.toggle('reasons-fullscreen', currentStep === 2);
+    if (currentStep === 2) {
+      syncReasonsViewport();
+      requestAnimationFrame(syncReasonsViewport);
+    }
     screens.forEach((screen, i) => {
       const active = i === currentStep;
       screen.hidden = !active;
@@ -344,27 +372,27 @@
   });
   window.addEventListener('pagehide', stopWishMicrophone);
 
-  // Page 3: interactive balloons reveal personal Indonesian notes.
+  // Page 3: personal notes written by Bubu for Dudu.
   const reasons = {
     heart: {
-      icon: '♡',
-      title: 'Hatimu yang penuh perhatian',
-      copy: 'Aku suka caramu memperhatikan hal-hal kecil. Kamu sering tahu kapan aku butuh ditemani, didengarkan, atau sekadar dipeluk. Perhatian sederhana seperti itu selalu membuatku merasa dicintai.'
+      icon: '♥',
+      title: 'Your Heart',
+      copy: 'I love your loving & caring heart, sayangku. Terima kasih udah selalu berusaha mendahulukan/mengutamakan kebahagiaanku meski itu ngga selalu mudah buatmu.'
     },
     patience: {
-      icon: '✿',
-      title: 'Kesabaranmu',
-      copy: 'Terima kasih sudah sabar menghadapi segala mood dan sisi rumitku. Kamu selalu berusaha memahami, bahkan saat aku sendiri sulit menjelaskan apa yang kurasakan.'
+      icon: '♡',
+      title: 'Your Patience',
+      copy: 'Aku kagum akan kebesaran hatimu dan kesabaranmu dalam menghadapi masalah, termasuk ketantrumanku 🤭 Thank you udah selalu sabar menghadapi segala jenis moodku & memahami sisi rumitku, bahkan di tengah kerumitan pikiranmu sendiri.'
     },
     support: {
       icon: '✧',
-      title: 'Dukunganmu',
-      copy: 'Kamu selalu mendukung langkah dan impianku. Aku merasa lebih berani mencoba banyak hal karena tahu kamu ada di sisiku, menyemangati dan percaya padaku.'
+      title: 'Your Support',
+      copy: 'Thank you for being my #1 supporter in everything and always believing in me, sayang. Thank you juga udah melibatkanku dalam impian²mu di masa depan. Aku percaya Tuhan udah menyiapkan banyak hal indah buat kita berdua.'
     },
-    kindness: {
+    generosity: {
       icon: '♡',
-      title: 'Kemurahan hatimu',
-      copy: 'Aku kagum melihat caramu berbagi dan menolong dengan tulus, bahkan tanpa diminta atau mengharapkan balasan. Kamu tidak pelit waktu, perhatian, maupun tenaga untuk orang-orang di sekitarmu. Kemurahan hatimu membuat mereka merasa diperhatikan dan berarti.'
+      title: 'Your Generosity',
+      copy: "I love the way you always say 'yes' to everything I asked, dan ngga pernah ragu keluarin dana buat orang² yang penting buatmu. Aku ngga pernah ragu menjalani hidupku bersamamu, my provider man."
     }
   };
   const reasonOverlay = document.getElementById('reasonOverlay');

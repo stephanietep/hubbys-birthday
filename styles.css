@@ -959,3 +959,111 @@ h1 em,h2 em { color:var(--gold); font-weight:600; }
   #balloonGrid.full-art-balloon-layer .balloon.pop-fly .balloon-burst i { animation-duration:.01ms !important; }
   #reasonCard.reason-card { animation:none !important; }
 }
+
+
+/* PAGE 3 viewport fit + updated note content */
+html.reasons-fullscreen,
+html.reasons-fullscreen body {
+  width: 100% !important;
+  height: var(--reasons-viewport-height, 100dvh) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+.app-shell.reasons-active {
+  width: var(--reasons-viewport-width, 100vw) !important;
+  height: var(--reasons-viewport-height, 100dvh) !important;
+  max-height: var(--reasons-viewport-height, 100dvh) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.app-shell.reasons-active .stage {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: var(--reasons-viewport-width, 100vw) !important;
+  height: var(--reasons-viewport-height, 100dvh) !important;
+  min-height: 0 !important;
+  max-height: var(--reasons-viewport-height, 100dvh) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.app-shell.reasons-active .screen-reasons-custom,
+.app-shell.reasons-active .reasons-custom-frame {
+  width: var(--reasons-viewport-width, 100vw) !important;
+  height: var(--reasons-viewport-height, 100dvh) !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: var(--reasons-viewport-height, 100dvh) !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.app-shell.reasons-active .reasons-page-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  object-position: center center !important;
+}
+
+/* Fourth balloon: soft green for Your Generosity. */
+#balloonGrid.full-art-balloon-layer .balloon-green {
+  left: 53% !important;
+  top: 46.1% !important;
+  width: 41.5% !important;
+  height: 15.9% !important;
+  background:
+    radial-gradient(ellipse 14% 17% at 27% 18%,rgba(255,255,255,.98) 0 52%,transparent 72%),
+    radial-gradient(ellipse at 72% 80%,rgba(57,117,69,.15),transparent 58%),
+    linear-gradient(145deg,#e8f6df 0%,#c5e5b9 64%,#a6d39d 100%) !important;
+  border-color:#8dbb83 !important;
+}
+#balloonGrid.full-art-balloon-layer .balloon-green .balloon-bow {
+  background:#a6d39d !important;
+}
+
+/* Longer personal notes stay centered and can scroll inside the card on short phones. */
+#reasonOverlay.reason-overlay {
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+#reasonCard.reason-card {
+  width: min(90%, 390px) !important;
+  max-width: 390px !important;
+  max-height: calc(var(--reasons-viewport-height, 100dvh) - 32px) !important;
+  min-height: 0 !important;
+  margin: auto !important;
+  padding: 27px 21px 20px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+#reasonCard .reason-card-title {
+  font-size: clamp(19px, 5vw, 23px) !important;
+  line-height: 1.22 !important;
+}
+#reasonCard .reason-card-copy {
+  font-size: clamp(13px, 3.55vw, 15.5px) !important;
+  line-height: 1.58 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+@media (max-height: 760px) {
+  #reasonCard.reason-card {
+    padding: 22px 18px 16px !important;
+  }
+  #reasonCard .reason-card-icon {
+    font-size: 23px !important;
+    margin-bottom: 3px !important;
+  }
+  #reasonCard .reason-card-title {
+    margin-bottom: 8px !important;
+  }
+  #reasonCard .reason-card-copy {
+    margin-bottom: 12px !important;
+  }
+}
