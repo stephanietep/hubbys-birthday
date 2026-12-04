@@ -48,6 +48,9 @@
         <div class="wish-page-frame" id="wishScene">
           <img class="wish-page-image" src="assets/scene-wish-page2.webp" alt="Bubu and Dudu celebrating beside a birthday cake with candles, beneath glowing string lights." width="941" height="1672" loading="lazy">
           <h2 class="visually-hidden" id="wishTitle">Make a wish</h2>
+          <div class="wish-subtitle-cover" aria-hidden="true"></div>
+          <p class="wish-subtitle">Blow the candles and make a wish! ♡</p>
+          <div class="wish-bottom-zone" aria-hidden="true"></div>
 
           <div class="wish-smoke-layer" id="wishSmoke" aria-hidden="true">
             <span class="smoke-puff smoke-one"></span>
@@ -62,10 +65,7 @@
             </svg>
           </div>
 
-          <button class="wish-cake-hitarea" id="wishCakeTap" type="button" aria-label="Tap the birthday cake to put out the candles instead"></button>
-          <button class="wish-mic-hitarea" id="wishMicButton" type="button" aria-label="Enable microphone and blow to put out the candles"></button>
-          <button class="wish-fallback-button" id="wishFallback" type="button" hidden>Tap to blow the candles ♡</button>
-          <button class="wish-continue-button" id="wishContinue" type="button" hidden>Wish made! Continue ♡</button>
+          <button class="wish-action-button" id="wishActionButton" type="button">Blow to make the candles go out! ♡</button>
           <p class="wish-status" id="wishStatus" role="status" aria-live="polite" hidden></p>
         </div>
       </section>

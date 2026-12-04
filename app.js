@@ -26,7 +26,7 @@
   function showStep(index) {
     const requestedStep = Math.max(0, Math.min(screens.length - 1, index));
     if (currentStep === 1 && requestedStep > 1 && !wishMade) {
-      if (wishStatus) { wishStatus.hidden = false; wishStatus.textContent = 'Make your wish first. Blow the candles or tap the cake ♡'; }
+      if (wishStatus) { wishStatus.hidden = false; wishStatus.textContent = 'Make your wish first. Blow the candles to continue ♡'; }
       return;
     }
     if (currentStep === 1 && requestedStep !== 1) stopWishMicrophone();
@@ -139,17 +139,15 @@
     }
   }, { passive: true });
 
-  // Birthday wish: use the phone microphone to detect a real blowing sound.
-  // Audio stays in the browser; no recording or upload is created. If microphone
-  // permission is unavailable, the cake itself remains a one-tap fallback.
+  // Birthday wish: the same visible button starts microphone listening,
+  // then becomes the continue button when the candles are extinguished.
+  // Microphone audio is analysed locally in the browser and is never recorded.
   const wishScene = document.getElementById('wishScene');
-  const wishMicButton = document.getElementById('wishMicButton');
-  const wishCakeTap = document.getElementById('wishCakeTap');
-  const wishFallback = document.getElementById('wishFallback');
-  const wishContinue = document.getElementById('wishContinue');
+  const wishActionButton = document.getElementById('wishActionButton');
   const wishStatus = document.getElementById('wishStatus');
   const wishWind = document.getElementById('wishWind');
   let wishMade = false;
+  let wishMode = 'ready'; // ready | listening | fallback | done
   let micStream = null;
   let wishAudioContext = null;
   let wishAnalyser = null;
@@ -182,29 +180,44 @@
     wishAnalyser = null;
     wishTimeData = null;
     wishFrequencyData = null;
-    wishMicButton.classList.remove('listening');
-    wishMicButton.disabled = false;
+    if (wishMode === 'listening' && !wishMade) {
+      wishMode = 'ready';
+      wishActionButton.disabled = false;
+      wishActionButton.classList.remove('listening');
+      wishActionButton.textContent = 'Blow to make the candles go out! ♡';
+      wishActionButton.setAttribute('aria-label', 'Start microphone listening and blow out the candles');
+    }
+  }
+
+  function showManualFallback(message) {
+    wishMode = 'fallback';
+    wishActionButton.disabled = false;
+    wishActionButton.classList.remove('listening');
+    wishActionButton.textContent = 'Tap to put out the candles ♡';
+    wishActionButton.setAttribute('aria-label', 'Tap to put out the birthday candles');
+    setWishStatus(message);
   }
 
   function finishWish(method) {
     if (wishMade) return;
     wishMade = true;
+    wishMode = 'done';
     stopWishMicrophone();
     wishScene.classList.add('candles-out');
-    wishMicButton.hidden = true;
-    wishCakeTap.hidden = true;
-    wishFallback.hidden = true;
-    wishContinue.hidden = false;
     wishWind.classList.add('active');
+    wishActionButton.disabled = false;
+    wishActionButton.classList.remove('listening');
+    wishActionButton.textContent = 'Wish made! Continue ♡';
+    wishActionButton.setAttribute('aria-label', 'Wish made. Continue to the next page');
     setWishStatus(method === 'microphone'
       ? 'I heard that lovely blow! Your wish is on its way ♡'
       : 'Wish made! Sending all your birthday wishes to the stars ♡');
-    wishContinue.focus({ preventScroll: true });
+    wishActionButton.focus({ preventScroll: true });
     burstConfetti(method === 'microphone' ? 54 : 36);
   }
 
   function monitorWishMicrophone() {
-    if (!wishAnalyser || wishMade) return;
+    if (!wishAnalyser || wishMade || wishMode !== 'listening') return;
     const now = performance.now();
     const frameDelta = previousFrameTime ? Math.min(40, now - previousFrameTime) : 16;
     previousFrameTime = now;
@@ -231,7 +244,7 @@
     if (elapsed < 900) {
       ambientRms += rms;
       ambientSamples++;
-      setWishStatus('Listening to your microphone… get ready to blow ♡');
+      setWishStatus('Listening… take a breath, then blow toward your phone ♡');
     } else {
       const noiseFloor = ambientSamples ? ambientRms / ambientSamples : 0.012;
       const levelThreshold = Math.max(0.045, noiseFloor * 2.7);
@@ -239,7 +252,7 @@
       const soundsLikeBlow = rms > levelThreshold && highBand > 0.055 && zeroRate > 0.08;
       blowDuration = soundsLikeBlow ? blowDuration + frameDelta : Math.max(0, blowDuration - frameDelta * 0.8);
       if (soundsLikeBlow) setWishStatus('That sounds like a wish… keep blowing! ♡');
-      else setWishStatus('Listening… blow gently toward your phone microphone ♡');
+      else setWishStatus('Listening… blow gently toward your phone ♡');
       if (blowDuration >= 260) {
         finishWish('microphone');
         return;
@@ -248,29 +261,29 @@
 
     if (elapsed > 22000) {
       stopWishMicrophone();
-      setWishStatus('I couldn’t hear a blow. You can tap the cake instead ♡');
-      wishFallback.hidden = false;
+      showManualFallback('I couldn’t hear a blow. Tap this button to put out the candles ♡');
       return;
     }
     wishRaf = requestAnimationFrame(monitorWishMicrophone);
   }
 
   async function startWishMicrophone() {
-    if (wishMade || micStream) return;
+    if (wishMade || micStream || wishMode === 'listening') return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setWishStatus('Microphone isn’t available in this browser. Tap the cake instead ♡');
-      wishFallback.hidden = false;
+      showManualFallback('Microphone isn’t available here. Tap the button to put out the candles ♡');
       return;
     }
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) {
-      setWishStatus('This browser can’t listen for a blow. Tap the cake instead ♡');
-      wishFallback.hidden = false;
+      showManualFallback('This browser can’t listen for a blow. Tap the button to put out the candles ♡');
       return;
     }
 
-    wishMicButton.disabled = true;
-    wishMicButton.classList.add('listening');
+    wishMode = 'listening';
+    wishActionButton.disabled = true;
+    wishActionButton.classList.add('listening');
+    wishActionButton.textContent = 'Listening… blow now ♡';
+    wishActionButton.setAttribute('aria-label', 'Listening for a blowing sound');
     setWishStatus('Please allow microphone access, then blow toward your phone ♡');
     try {
       micStream = await navigator.mediaDevices.getUserMedia({
@@ -279,8 +292,7 @@
       if (currentStep !== 1 || wishMade) {
         micStream.getTracks().forEach(track => track.stop());
         micStream = null;
-        wishMicButton.disabled = false;
-        wishMicButton.classList.remove('listening');
+        stopWishMicrophone();
         return;
       }
       wishAudioContext = new AudioContextClass();
@@ -301,29 +313,35 @@
     } catch (error) {
       stopWishMicrophone();
       const message = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError')
-        ? 'Microphone permission was not granted. Tap the cake to put out the candles ♡'
-        : 'I can’t access the microphone right now. Tap the cake instead ♡';
-      setWishStatus(message);
-      wishFallback.hidden = false;
+        ? 'Microphone permission was not granted. Tap this button to put out the candles ♡'
+        : 'I can’t access the microphone right now. Tap this button to put out the candles ♡';
+      showManualFallback(message);
     }
   }
 
   function resetWish() {
     stopWishMicrophone();
     wishMade = false;
+    wishMode = 'ready';
     wishScene.classList.remove('candles-out');
     wishWind.classList.remove('active');
-    wishMicButton.hidden = false;
-    wishCakeTap.hidden = false;
-    wishFallback.hidden = true;
-    wishContinue.hidden = true;
+    wishActionButton.hidden = false;
+    wishActionButton.disabled = false;
+    wishActionButton.classList.remove('listening');
+    wishActionButton.textContent = 'Blow to make the candles go out! ♡';
+    wishActionButton.setAttribute('aria-label', 'Start microphone listening and blow out the candles');
     setWishStatus('', false);
   }
 
-  wishMicButton.addEventListener('click', startWishMicrophone);
-  wishCakeTap.addEventListener('click', () => finishWish('tap'));
-  wishFallback.addEventListener('click', () => finishWish('tap'));
-  wishContinue.addEventListener('click', () => showStep(2));
+  wishActionButton.addEventListener('click', () => {
+    if (wishMade) {
+      showStep(2);
+    } else if (wishMode === 'fallback') {
+      finishWish('tap');
+    } else {
+      startWishMicrophone();
+    }
+  });
   window.addEventListener('pagehide', stopWishMicrophone);
 
   // The four balloons reveal one short, personal note each.
