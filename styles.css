@@ -1544,3 +1544,112 @@ html:has(.screen-finale-full.active), html:has(.screen-finale-full.active) body 
 @media (prefers-reduced-motion:reduce) {
   .finale-love-banner, .finale-banner-label span, .finale-banner-shine::before { animation:none !important; }
 }
+
+/* Page 6 final polish: free-floating thank-you copy, handwritten signature,
+   and a true folded ribbon banner (not a rounded pill). */
+.finale-message {
+  top:23.2% !important;
+  left:6.5% !important;
+  right:6.5% !important;
+  max-height:40.5% !important;
+  padding:0 !important;
+  overflow-y:auto !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  color:#fff5e5 !important;
+  text-align:center !important;
+  text-shadow:0 1px 5px rgba(5,12,30,.62),0 0 12px rgba(5,12,30,.32) !important;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.finale-message::-webkit-scrollbar { display:none; }
+.finale-message p {
+  margin:0 0 6px !important;
+  color:inherit !important;
+  font:500 clamp(10.5px,2.95vw,12.2px)/1.38 var(--sans) !important;
+  letter-spacing:.004em;
+}
+.finale-message p:last-of-type { margin-bottom:0 !important; }
+.finale-message .finale-signature {
+  margin:9px 0 0 !important;
+  color:#ffe0a0 !important;
+  font:700 clamp(19px,5.2vw,23px)/1.2 "Dancing Script",cursive !important;
+  letter-spacing:.005em;
+  text-shadow:0 1px 5px rgba(5,12,30,.62),0 0 12px rgba(255,221,154,.22) !important;
+}
+.finale-ribbon-wrap {
+  position:absolute;
+  z-index:4;
+  left:50%;
+  bottom:max(2.2%,env(safe-area-inset-bottom));
+  width:min(82%,370px);
+  aspect-ratio:600 / 140;
+  transform:translateX(-50%);
+  transform-origin:50% 52%;
+  pointer-events:none;
+  animation:finaleRibbonWave 5s ease-in-out infinite;
+  filter:drop-shadow(0 5px 10px rgba(5,12,31,.17));
+}
+.finale-ribbon-svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.finale-ribbon-label {
+  position:absolute;
+  z-index:2;
+  left:50%; top:46%;
+  transform:translate(-50%,-50%);
+  color:#65412e;
+  font:700 clamp(21px,5.8vw,28px)/1 "Dancing Script",cursive;
+  text-shadow:0 1px 0 rgba(255,255,255,.78);
+  white-space:nowrap;
+}
+.finale-ribbon-label span {
+  display:inline-block;
+  color:#d87991;
+  transform-origin:center;
+  animation:finaleRibbonHeartBeat 2.2s ease-in-out infinite;
+}
+.finale-ribbon-shine {
+  position:absolute;
+  z-index:3;
+  left:16%; top:15%; width:68%; height:68%;
+  overflow:hidden;
+  clip-path:polygon(4% 4%,96% 4%,94% 92%,6% 92%);
+  pointer-events:none;
+}
+.finale-ribbon-shine::before {
+  content:"";
+  position:absolute;
+  top:-25%; bottom:-25%; left:-45%; width:27%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.68),transparent);
+  transform:skewX(-18deg);
+  animation:finaleRibbonGlint 5.2s ease-in-out infinite;
+}
+@keyframes finaleRibbonWave {
+  0%,100% { transform:translateX(-50%) rotate(-1deg) translateY(0); }
+  50% { transform:translateX(-50%) rotate(1deg) translateY(-2px); }
+}
+@keyframes finaleRibbonHeartBeat {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.16); }
+}
+@keyframes finaleRibbonGlint {
+  0%,35% { left:-45%; opacity:0; }
+  45% { opacity:.85; }
+  70%,100% { left:125%; opacity:0; }
+}
+@media (max-height:760px) {
+  .finale-message { top:22.6% !important; max-height:40% !important; }
+  .finale-message p { font-size:clamp(10px,2.9vw,11.8px) !important; line-height:1.34 !important; margin-bottom:5px !important; }
+  .finale-message .finale-signature { margin-top:7px !important; font-size:clamp(18px,5vw,21px) !important; }
+  .finale-ribbon-wrap { bottom:max(1.8%,env(safe-area-inset-bottom)); width:min(80%,350px); }
+}
+@media (min-width:700px), (orientation:landscape) and (max-height:520px) {
+  .finale-ribbon-wrap { width:min(78%,350px); }
+  .finale-message { left:50% !important; right:auto !important; width:min(86%,calc(100dvh * .49)) !important; transform:translateX(-50%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .finale-ribbon-wrap,.finale-ribbon-label span,.finale-ribbon-shine::before { animation:none !important; }
+}
