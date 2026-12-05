@@ -1403,7 +1403,7 @@ html.chapter-fullscreen, html.chapter-fullscreen body {
 }
 .finale-page-frame::before {
   content:""; position:absolute; z-index:0; inset:-30px; pointer-events:none;
-  background:url("assets/scene-finale-page6.webp") center/cover no-repeat;
+  background:url("assets/scene-thankyou-page6.webp") center/cover no-repeat;
   filter:blur(25px) brightness(.58) saturate(1.14); opacity:.82; transform:scale(1.05);
 }
 .finale-page-art {
@@ -1453,3 +1453,29 @@ html:has(.screen-finale-full.active), html:has(.screen-finale-full.active) body 
   .finale-replay-button { top:max(3.2%,env(safe-area-inset-top)); min-height:30px; }
 }
 @media (prefers-reduced-motion:reduce) { .finale-replay-button { transition:none; } }
+
+
+/* Page 6 thank-you copy: kept in its own scrollable panel so it never overlaps the couple artwork. */
+.finale-message {
+  position:absolute; z-index:3; top:27.2%; left:5.5%; right:5.5%; max-height:35.5%;
+  margin:0; padding:13px 15px 12px; overflow-y:auto; overscroll-behavior:contain;
+  border:1px solid rgba(255,235,194,.48); border-radius:18px;
+  color:#fff6e8; background:rgba(10,24,54,.78);
+  box-shadow:0 10px 26px rgba(3,9,24,.20), inset 0 1px 0 rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  text-align:center; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  pointer-events:auto;
+}
+.finale-message::-webkit-scrollbar { display:none; }
+.finale-message p {
+  margin:0 0 7px; color:inherit; font:500 clamp(10.8px,3.05vw,12.8px)/1.46 var(--sans);
+  letter-spacing:.005em; text-shadow:0 1px 4px rgba(0,0,0,.22);
+}
+.finale-message p:last-child { margin-bottom:0; }
+@media (max-height:760px) {
+  .finale-message { top:26.5%; max-height:35%; padding:10px 12px; }
+  .finale-message p { margin-bottom:5px; font-size:clamp(10px,2.95vw,12px); line-height:1.4; }
+}
+@media (min-width:700px), (orientation:landscape) and (max-height:520px) {
+  .finale-message { left:50%; right:auto; width:min(88%,calc(100dvh * .49)); transform:translateX(-50%); }
+}
