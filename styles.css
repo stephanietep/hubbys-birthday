@@ -1299,7 +1299,7 @@ html.letter-fullscreen body {
 .chapter-page-title {
   position:absolute; top:13.2%; left:5%; right:5%; margin:0;
   display:flex; flex-direction:column; align-items:center; gap:0;
-  color:#fff5e8; font:600 clamp(39px,10.3vw,56px)/.94 "Dancing Script","Playfair Display",Georgia,serif;
+  color:#fff5e8; font:600 clamp(44px,11.7vw,64px)/.94 "Dancing Script","Playfair Display",Georgia,serif;
   letter-spacing:-.035em; text-shadow:0 3px 12px rgba(4,10,25,.2);
 }
 .chapter-page-title em { color:#f8d98f; font-style:normal; font-weight:700; }
@@ -1362,7 +1362,7 @@ html.chapter-fullscreen, html.chapter-fullscreen body {
   margin:0 !important; overflow:hidden !important; overscroll-behavior:none !important;
 }
 @media (max-height:740px) {
-  .chapter-page-title { top:12.3%; font-size:clamp(36px,9.4vw,49px); }
+  .chapter-page-title { top:12.3%; font-size:clamp(40px,10.5vw,56px); }
   .chapter-page-subtitle { top:25.2%; font-size:clamp(11px,3.3vw,13px); }
   .chapter-date-row { top:31.5%; }
   .chapter-countdown-label { top:35.8%; }

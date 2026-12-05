@@ -525,7 +525,7 @@
   document.getElementById('continueToFinale').addEventListener('click', () => showStep(5));
 
   // Countdown to the wedding date in Western Indonesia time.
-  const weddingTime = new Date('2027-01-30T09:00:00+07:00').getTime();
+  const weddingTime = new Date('2027-01-30T10:00:00+07:00').getTime();
   function updateCountdown() {
     let diff = Math.max(0, weddingTime - Date.now());
     const units = [['days', 86400000], ['hours', 3600000], ['minutes', 60000], ['seconds', 1000]];
