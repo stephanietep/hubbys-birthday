@@ -169,16 +169,19 @@
         </div>
       </section>
 
-      <!-- 6. Finale -->
-      <section class="screen finale" data-step="5" aria-labelledby="finalTitle" hidden>
-        <div class="final-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>♡</i><i>✧</i></div>
-        <div class="eyebrow">TODAY IS ALL ABOUT YOU</div>
-        <h2 id="finalTitle">Happy birthday,<br><em>my Dudu!</em></h2>
-        <p class="section-copy">Thank you for being you, for loving me, and for choosing this life with me.</p>
-        <div class="final-art-wrap"><img class="couple-art final-art" src="assets/scene-finale.webp" alt="Bubu and Dudu celebrating a birthday with cake and presents" loading="lazy"></div>
-        <div class="final-note"><span>May God bless the year ahead</span><span>and every chapter after it.</span></div>
-        <p class="final-sign">With all my love, <strong>Bubu ♡</strong></p>
-        <button class="primary-button replay-button" id="replayButton" type="button">Replay the surprise <span aria-hidden="true">↻</span></button>
+      <!-- 6. Finale: full-screen birthday artwork in the same navy-and-pastel storybook style. -->
+      <section class="screen finale screen-finale-full" data-step="5" aria-labelledby="finalTitle" hidden>
+        <div class="finale-page-frame" id="finalePageFrame">
+          <img class="finale-page-art" src="assets/scene-finale-page6.webp"
+               alt="Happy Birthday, My Dudu: Bubu and Dudu celebrating together with a strawberry birthday cake, candles, and a wrapped present beneath glowing string lights and a starry navy sky."
+               width="960" height="1536" loading="eager" fetchpriority="high">
+          <div class="finale-page-content">
+            <h2 id="finalTitle" class="visually-hidden">Happy Birthday, My Dudu!</h2>
+            <p class="finale-page-note">May God bless the year ahead<br>and every chapter after it.</p>
+            <p class="finale-page-sign">With all my love, <strong>Bubu ♡</strong></p>
+            <button class="finale-replay-button" id="replayButton" type="button" aria-label="Replay the birthday surprise">↻ <span>Replay the surprise</span></button>
+          </div>
+        </div>
       </section>
     </div>
 
