@@ -1239,8 +1239,8 @@ html.letter-fullscreen body {
 }
 .letter-washi-tape { position:absolute; top:0; left:50%; width:120px; height:21px; transform:translateX(-50%) rotate(-1.5deg); background:rgba(243,164,174,.78); box-shadow:0 2px 5px rgba(128,77,75,.1); clip-path:polygon(0 0,100% 0,97% 100%,3% 100%); }
 .letter-paper-v2 .dialog-close { z-index:3; top:13px; right:13px; width:34px; height:34px; color:#8e5364; background:#f8dce0; border:0; font-size:22px; line-height:1; }
-.letter-paper-v2 .letter-kicker { margin:5px 36px 9px; color:#a66c78; font:800 9px/1.4 var(--sans); letter-spacing:.16em; text-align:center; }
 .letter-paper-v2 h3 { margin:0 auto 17px; color:#5a3d40; font:700 clamp(21px,5.8vw,26px)/1.2 var(--serif); text-align:center; }
+.letter-paper-v2 h3 { padding-top:8px; margin-bottom:18px; }
 .letter-copy-v2 { text-align:left; }
 .letter-copy-v2 p { margin:0 0 13px; color:#70565a; font:400 clamp(12.5px,3.55vw,14px)/1.68 var(--sans); text-align:left; }
 .letter-heart-doodle { display:block; margin:3px 0 0 auto; width:max-content; color:#e7a0ad; font-size:36px; line-height:1; transform:rotate(12deg); }
