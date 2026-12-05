@@ -1455,27 +1455,92 @@ html:has(.screen-finale-full.active), html:has(.screen-finale-full.active) body 
 @media (prefers-reduced-motion:reduce) { .finale-replay-button { transition:none; } }
 
 
-/* Page 6 thank-you copy: kept in its own scrollable panel so it never overlaps the couple artwork. */
+/* Page 6 closing note: transparent type sits directly on the navy artwork, not in a card. */
 .finale-message {
-  position:absolute; z-index:3; top:27.2%; left:5.5%; right:5.5%; max-height:35.5%;
-  margin:0; padding:13px 15px 12px; overflow-y:auto; overscroll-behavior:contain;
-  border:1px solid rgba(255,235,194,.48); border-radius:18px;
-  color:#fff6e8; background:rgba(10,24,54,.78);
-  box-shadow:0 10px 26px rgba(3,9,24,.20), inset 0 1px 0 rgba(255,255,255,.10);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  position:absolute; z-index:3; top:23.5%; left:7%; right:7%; max-height:35.5%;
+  margin:0; padding:0; overflow-y:auto; overscroll-behavior:contain;
+  border:0; border-radius:0; color:#fff7e8; background:transparent;
+  box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
   text-align:center; scrollbar-width:none; -webkit-overflow-scrolling:touch;
   pointer-events:auto;
+  text-shadow:0 1px 5px rgba(4,10,27,.68), 0 0 13px rgba(8,18,42,.36);
 }
 .finale-message::-webkit-scrollbar { display:none; }
 .finale-message p {
-  margin:0 0 7px; color:inherit; font:500 clamp(10.8px,3.05vw,12.8px)/1.46 var(--sans);
-  letter-spacing:.005em; text-shadow:0 1px 4px rgba(0,0,0,.22);
+  margin:0 0 7px; color:inherit; font:500 clamp(11px,3.05vw,12.8px)/1.42 var(--sans);
+  letter-spacing:.005em;
 }
 .finale-message p:last-child { margin-bottom:0; }
+
+/* A soft waving ribbon beneath the hugging couple, with a passing highlight. */
+.finale-love-banner {
+  position:absolute; z-index:4; left:50%; bottom:max(4.2%,env(safe-area-inset-bottom));
+  width:min(72%,320px); min-height:clamp(39px,5.6vh,49px);
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,244,216,.96); border-radius:9px 9px 12px 12px;
+  color:#67424a;
+  background:linear-gradient(180deg,#fff5dc 0%,#f7e2bd 52%,#eecf9f 100%);
+  box-shadow:0 7px 18px rgba(5,12,31,.28),0 0 17px rgba(255,218,151,.46),inset 0 1px 0 rgba(255,255,255,.95);
+  isolation:isolate;
+  transform:translateX(-50%);
+  animation:finaleBannerSway 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.finale-banner-tail {
+  position:absolute; z-index:-1; top:17%; width:24%; height:86%;
+  border:1px solid rgba(255,238,207,.84);
+  background:linear-gradient(180deg,#f7dfb4 0%,#e9c18f 100%);
+  box-shadow:0 4px 8px rgba(5,12,31,.16);
+}
+.finale-banner-tail-left {
+  left:-13%; transform:rotate(8deg);
+  clip-path:polygon(0 0,100% 0,88% 100%,18% 78%,0 100%,12% 49%);
+}
+.finale-banner-tail-right {
+  right:-13%; transform:rotate(-8deg);
+  clip-path:polygon(0 0,100% 0,88% 49%,100% 100%,82% 78%,12% 100%);
+}
+.finale-banner-label {
+  position:relative; z-index:2; padding:2px 12px;
+  color:#70464d; font:700 clamp(20px,5.8vw,25px)/1 "Dancing Script",cursive;
+  text-shadow:0 1px 0 rgba(255,255,255,.72);
+  white-space:nowrap;
+}
+.finale-banner-label span {
+  display:inline-block; color:#de8297; transform-origin:center;
+  animation:finaleBannerHeart 2.1s ease-in-out infinite;
+}
+.finale-banner-shine {
+  position:absolute; z-index:3; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none;
+}
+.finale-banner-shine::before {
+  content:""; position:absolute; top:-20%; bottom:-20%; left:-45%; width:29%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.72),transparent);
+  transform:skewX(-18deg);
+  animation:finaleBannerShine 4.8s ease-in-out infinite;
+}
+@keyframes finaleBannerSway {
+  0%,100% { transform:translateX(-50%) rotate(-.7deg) translateY(0); }
+  50% { transform:translateX(-50%) rotate(.7deg) translateY(-2px); }
+}
+@keyframes finaleBannerHeart {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.16); }
+}
+@keyframes finaleBannerShine {
+  0%,35% { left:-45%; opacity:0; }
+  45% { opacity:.9; }
+  70%,100% { left:120%; opacity:0; }
+}
 @media (max-height:760px) {
-  .finale-message { top:26.5%; max-height:35%; padding:10px 12px; }
-  .finale-message p { margin-bottom:5px; font-size:clamp(10px,2.95vw,12px); line-height:1.4; }
+  .finale-message { top:22.5%; max-height:37%; }
+  .finale-message p { margin-bottom:5px; font-size:clamp(10.5px,2.95vw,12px); line-height:1.38; }
+  .finale-love-banner { bottom:max(3.7%,env(safe-area-inset-bottom)); min-height:38px; }
 }
 @media (min-width:700px), (orientation:landscape) and (max-height:520px) {
-  .finale-message { left:50%; right:auto; width:min(88%,calc(100dvh * .49)); transform:translateX(-50%); }
+  .finale-message { left:50%; right:auto; width:min(86%,calc(100dvh * .49)); transform:translateX(-50%); }
+  .finale-love-banner { width:min(72%,320px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .finale-love-banner, .finale-banner-label span, .finale-banner-shine::before { animation:none !important; }
 }
