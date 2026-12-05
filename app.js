@@ -40,14 +40,28 @@
     appShell.style.setProperty('--letter-viewport-height', heightValue);
   }
 
+  function syncChapterViewport() {
+    const viewport = window.visualViewport;
+    const width = viewport && viewport.width ? viewport.width : window.innerWidth;
+    const height = viewport && viewport.height ? viewport.height : window.innerHeight;
+    const widthValue = `${Math.round(width * 100) / 100}px`;
+    const heightValue = `${Math.round(height * 100) / 100}px`;
+    document.documentElement.style.setProperty('--chapter-viewport-width', widthValue);
+    document.documentElement.style.setProperty('--chapter-viewport-height', heightValue);
+    appShell.style.setProperty('--chapter-viewport-width', widthValue);
+    appShell.style.setProperty('--chapter-viewport-height', heightValue);
+  }
+
   window.addEventListener('resize', () => {
     if (currentStep === 2) syncReasonsViewport();
     if (currentStep === 3) syncLetterViewport();
+    if (currentStep === 4) syncChapterViewport();
   }, { passive: true });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', () => {
       if (currentStep === 2) syncReasonsViewport();
       if (currentStep === 3) syncLetterViewport();
+      if (currentStep === 4) syncChapterViewport();
     }, { passive: true });
   }
 
@@ -74,6 +88,8 @@
     document.documentElement.classList.toggle('reasons-fullscreen', currentStep === 2);
     appShell.classList.toggle('letter-active', currentStep === 3);
     document.documentElement.classList.toggle('letter-fullscreen', currentStep === 3);
+    appShell.classList.toggle('chapter-active', currentStep === 4);
+    document.documentElement.classList.toggle('chapter-fullscreen', currentStep === 4);
     if (currentStep === 2) {
       syncReasonsViewport();
       requestAnimationFrame(syncReasonsViewport);
@@ -81,6 +97,10 @@
     if (currentStep === 3) {
       syncLetterViewport();
       requestAnimationFrame(syncLetterViewport);
+    }
+    if (currentStep === 4) {
+      syncChapterViewport();
+      requestAnimationFrame(syncChapterViewport);
     }
     screens.forEach((screen, i) => {
       const active = i === currentStep;
@@ -500,6 +520,9 @@
     if (letterDialog.open) letterDialog.close();
     showStep(4);
   });
+
+  // Continue from the wedding countdown to the birthday finale.
+  document.getElementById('continueToFinale').addEventListener('click', () => showStep(5));
 
   // Countdown to the wedding date in Western Indonesia time.
   const weddingTime = new Date('2027-01-30T09:00:00+07:00').getTime();

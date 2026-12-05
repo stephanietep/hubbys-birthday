@@ -144,20 +144,29 @@
         </div>
       </section>
 
-            <!-- 5. Next chapter -->
-      <section class="screen" data-step="4" aria-labelledby="nextChapterTitle" hidden>
-        <div class="eyebrow">ONE MORE BEAUTIFUL BEGINNING</div>
-        <h2 id="nextChapterTitle">Our next <em>chapter.</em></h2>
-        <p class="section-copy">This birthday feels extra special. We're getting closer to forever.</p>
-        <div class="future-art"><img src="assets/scene-wedding.webp" alt="Bubu in a bridal veil and Dudu in a wedding suit" loading="lazy"><span class="future-heart" aria-hidden="true">♡</span></div>
-        <p class="date-caption wedding-hashtag">#ASTogether</p>
-        <div class="countdown" aria-label="Countdown to the wedding">
-          <div><strong id="days">--</strong><span>days</span></div>
-          <div><strong id="hours">--</strong><span>hours</span></div>
-          <div><strong id="minutes">--</strong><span>minutes</span></div>
-          <div><strong id="seconds">--</strong><span>seconds</span></div>
+            <!-- 5. Our next chapter: full-screen wedding scene with a live countdown. -->
+      <section class="screen screen-next-full" data-step="4" aria-labelledby="nextChapterTitle" hidden>
+        <div class="chapter-page-frame" id="chapterPageFrame">
+          <img class="chapter-page-art" src="assets/scene-wedding-page5.webp"
+               alt="Bubu as a bride in a veil holding flowers beside Dudu in a navy wedding suit beneath a flower arch."
+               width="941" height="1672" loading="eager" fetchpriority="high">
+          <div class="chapter-page-content">
+            <h2 id="nextChapterTitle" class="chapter-page-title"><span>Our Next</span><em>Chapter ♡</em></h2>
+            <p class="chapter-page-subtitle">The best is yet to come. Soon, forever begins. ♡</p>
+            <div class="chapter-date-row">
+              <span class="chapter-date">30 JANUARY 2027 · 9:00 AM WIB</span>
+              <span class="chapter-hashtag">#ASTogether</span>
+            </div>
+            <p class="chapter-countdown-label">COUNTING DOWN TO FOREVER</p>
+            <div class="chapter-countdown" aria-label="Countdown to the wedding ceremony">
+              <div><strong id="days">--</strong><span>Days</span></div>
+              <div><strong id="hours">--</strong><span>Hours</span></div>
+              <div><strong id="minutes">--</strong><span>Minutes</span></div>
+              <div><strong id="seconds">--</strong><span>Seconds</span></div>
+            </div>
+          </div>
+          <button class="chapter-next-button" id="continueToFinale" type="button">Continue to the Birthday Finale ♡</button>
         </div>
-        <p class="micro-note">One more birthday as fiancés. Then, a lifetime as husband and wife.</p>
       </section>
 
       <!-- 6. Finale -->

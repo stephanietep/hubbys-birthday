@@ -1262,3 +1262,120 @@ html.letter-fullscreen body {
   .letter-open-hitarea:active { transform:translateX(-50%) scale(.985); }
 }
 @media (prefers-reduced-motion:reduce) { .letter-dialog-v2[open] { animation:none; } }
+
+
+
+/* Page 5: full-screen wedding chapter, matching the first four illustrated screens. */
+.app-shell.chapter-active {
+  position:fixed; inset:0; z-index:10; width:var(--chapter-viewport-width,100vw);
+  height:var(--chapter-viewport-height,100dvh); min-height:0; max-height:var(--chapter-viewport-height,100dvh);
+  margin:0; padding:0; overflow:hidden; align-items:stretch; justify-content:stretch;
+}
+.app-shell.chapter-active .topbar,
+.app-shell.chapter-active .progress-area,
+.app-shell.chapter-active .bottom-nav,
+.app-shell.chapter-active .site-footer { display:none !important; }
+.app-shell.chapter-active .stage {
+  position:absolute; inset:0; width:var(--chapter-viewport-width,100vw); height:var(--chapter-viewport-height,100dvh);
+  min-height:0; max-height:var(--chapter-viewport-height,100dvh); flex:none; margin:0; padding:0;
+  align-items:stretch; justify-content:stretch; overflow:hidden;
+}
+.app-shell.chapter-active .screen.screen-next-full {
+  position:absolute; inset:0; display:block; width:100%; height:100%; min-height:0; max-height:none;
+  margin:0; padding:0; overflow:hidden; animation:none; background:#101d3c;
+}
+.app-shell.chapter-active .screen.screen-next-full[hidden] { display:none !important; }
+.chapter-page-frame { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; isolation:isolate; background:#101d3c; }
+.chapter-page-frame::before {
+  content:""; position:absolute; z-index:0; inset:-30px; pointer-events:none;
+  background:url("assets/scene-wedding-page5.webp") center/cover no-repeat;
+  filter:blur(24px) brightness(.62) saturate(1.12); opacity:.68; transform:scale(1.05);
+}
+.chapter-page-art {
+  position:absolute; z-index:1; inset:0; display:block; width:100%; height:100%;
+  object-fit:cover; object-position:center center; user-select:none; -webkit-user-drag:none;
+}
+.chapter-page-content { position:absolute; z-index:2; inset:0; pointer-events:none; text-align:center; color:#fff4df; }
+.chapter-page-title {
+  position:absolute; top:13.2%; left:5%; right:5%; margin:0;
+  display:flex; flex-direction:column; align-items:center; gap:0;
+  color:#fff5e8; font:600 clamp(39px,10.3vw,56px)/.94 "Dancing Script","Playfair Display",Georgia,serif;
+  letter-spacing:-.035em; text-shadow:0 3px 12px rgba(4,10,25,.2);
+}
+.chapter-page-title em { color:#f8d98f; font-style:normal; font-weight:700; }
+.chapter-page-subtitle {
+  position:absolute; top:26.2%; left:8%; right:8%; margin:0;
+  color:#f8f2e8; font:600 clamp(12px,3.6vw,15px)/1.4 var(--sans);
+  text-shadow:0 1px 5px rgba(0,0,0,.2);
+}
+.chapter-date-row {
+  position:absolute; top:32.5%; left:7%; right:7%; display:flex; justify-content:center; align-items:center;
+  flex-wrap:wrap; gap:7px 9px;
+}
+.chapter-date, .chapter-hashtag {
+  min-height:27px; padding:6px 12px; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,232,183,.54); border-radius:999px;
+  color:#fff0cb; background:rgba(9,22,48,.55); box-shadow:0 4px 14px rgba(0,0,0,.12);
+  font:800 clamp(8px,2.35vw,10px)/1 var(--sans); letter-spacing:.11em; white-space:nowrap;
+  backdrop-filter:blur(5px);
+}
+.chapter-hashtag { color:#ffd3dd; border-color:rgba(246,168,190,.48); }
+.chapter-countdown-label {
+  position:absolute; top:37.2%; left:8%; right:8%; margin:0;
+  color:#ffe7b8; font:800 clamp(8px,2.3vw,10px)/1.3 var(--sans); letter-spacing:.19em;
+  text-shadow:0 1px 6px rgba(0,0,0,.28);
+}
+.chapter-countdown {
+  position:absolute; top:39.7%; left:7%; right:7%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px;
+}
+.chapter-countdown div {
+  min-width:0; min-height:clamp(57px,8.5vh,76px); padding:8px 3px 7px; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; border:1px solid rgba(255,238,202,.55); border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,248,230,.18),rgba(13,28,58,.65));
+  box-shadow:0 8px 18px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter:blur(7px);
+}
+.chapter-countdown strong { display:block; color:#ffe2a3; font:700 clamp(19px,5.5vw,27px)/1 var(--serif); text-shadow:0 0 13px rgba(255,221,153,.2); font-variant-numeric:tabular-nums; }
+.chapter-countdown span { display:block; margin-top:6px; color:#f7e9d5; font:800 clamp(7px,1.9vw,9px)/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; }
+.chapter-page-note {
+  position:absolute; top:48.5%; left:8%; right:8%; margin:0;
+  color:#fff0d0; font:600 italic clamp(10px,2.8vw,12px)/1.5 var(--serif);
+  text-shadow:0 2px 8px rgba(5,10,24,.58);
+}
+.chapter-next-button {
+  position:absolute; z-index:4; left:50%; bottom:max(4.2%,env(safe-area-inset-bottom));
+  width:min(74%,360px); min-height:clamp(45px,6.7vh,56px); padding:0 18px;
+  display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,.9); border-radius:999px;
+  color:#3e2b31; background:linear-gradient(120deg,#fff0c7 0%,#ffe5c8 55%,#f4c7d6 100%);
+  box-shadow:0 8px 24px rgba(5,10,30,.30),0 0 19px rgba(255,220,160,.48),inset 0 1px 0 rgba(255,255,255,.9);
+  font:800 clamp(12px,3.5vw,15px)/1.2 var(--sans); cursor:pointer; transform:translateX(-50%);
+  animation:chapterButtonGlow 3s ease-in-out infinite; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.chapter-next-button:active { transform:translateX(-50%) scale(.97); }
+.chapter-next-button:focus-visible { outline:3px solid #fff3d4; outline-offset:4px; }
+@keyframes chapterButtonGlow {
+  0%,100% { box-shadow:0 8px 24px rgba(5,10,30,.3),0 0 15px rgba(255,220,160,.38),inset 0 1px 0 rgba(255,255,255,.9); }
+  50% { box-shadow:0 10px 28px rgba(5,10,30,.32),0 0 25px rgba(255,220,160,.66),inset 0 1px 0 rgba(255,255,255,.95); }
+}
+html.chapter-fullscreen, html.chapter-fullscreen body {
+  width:100% !important; height:var(--chapter-viewport-height,100dvh) !important; min-height:0 !important;
+  margin:0 !important; overflow:hidden !important; overscroll-behavior:none !important;
+}
+@media (max-height:740px) {
+  .chapter-page-title { top:12.3%; font-size:clamp(36px,9.4vw,49px); }
+  .chapter-page-subtitle { top:25.2%; font-size:clamp(11px,3.3vw,13px); }
+  .chapter-date-row { top:31.5%; }
+  .chapter-countdown-label { top:35.8%; }
+  .chapter-countdown { top:38.3%; }
+  .chapter-countdown div { min-height:55px; }
+  .chapter-page-note { top:47.3%; font-size:10px; }
+  .chapter-next-button { bottom:max(2.2%,env(safe-area-inset-bottom)); }
+}
+@media (min-width:700px), (orientation:landscape) and (max-height:520px) {
+  .chapter-page-frame { display:flex; justify-content:center; background:radial-gradient(ellipse at center,#1b2d55,#0c1730); }
+  .chapter-page-art { left:50%; width:min(100vw,calc(var(--chapter-viewport-height,100dvh) * .563)); height:100%; transform:translateX(-50%); object-fit:contain; }
+  .chapter-page-frame::before { opacity:.9; }
+  .chapter-page-content { position:absolute; left:50%; width:min(100vw,calc(var(--chapter-viewport-height,100dvh) * .563)); transform:translateX(-50%); }
+  .chapter-next-button { bottom:4.2%; }
+}
+@media (prefers-reduced-motion:reduce) { .chapter-next-button { animation:none; } }
