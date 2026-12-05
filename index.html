@@ -111,31 +111,41 @@
         </div>
       </section>
 
-      <!-- 4. Letter -->
-      <section class="screen" data-step="3" aria-labelledby="letterTitle" hidden>
-        <div class="eyebrow">SOMETHING FROM MY HEART</div>
-        <h2 id="letterTitle">A letter<br><em>from Bubu.</em></h2>
-        <p class="section-copy">I saved a few words for you. Tap the envelope to open it.</p>
-        <button class="letter-art-button" id="openLetter" type="button" aria-haspopup="dialog" aria-controls="letterDialog">
-          <img src="assets/scene-letter.webp" alt="Bubu and Dudu with a sealed love letter" loading="lazy">
-          <span>Open the letter <b aria-hidden="true">♡</b></span>
-        </button>
-        <p class="micro-note">A little letter, with a lot of love.</p>
-        <dialog class="letter-dialog" id="letterDialog" aria-labelledby="dialogTitle">
-          <div class="letter-paper">
-            <button class="dialog-close" id="closeLetter" type="button" aria-label="Close letter">×</button>
-            <p class="letter-kicker">A LETTER FROM YOUR BUBU</p>
-            <h3 id="dialogTitle">My dearest Dudu,</h3>
-            <p>Happy birthday, my love. ♡</p>
-            <p>Thank you for your patience, for the way you care, and for making even ordinary days feel special. I’m grateful for the life we are preparing to build together.</p>
-            <p>May God guide your steps, protect your heart, and fill this new year with strength, good health, and joy. I hope you never forget how loved and appreciated you are.</p>
-            <p>I’m looking forward to all the little everyday moments still waiting for us.</p>
-            <p class="letter-sign">I love you, always.<br><em>Your Bubu ♡</em></p>
-          </div>
-        </dialog>
+      <!-- 4. A letter from Bubu -->
+      <section class="screen screen-letter-full" data-step="3" aria-labelledby="letterTitle" hidden>
+        <div class="letter-page-frame" id="letterPageFrame">
+          <img class="letter-page-art" src="assets/letter-cover-page4.webp"
+               alt="Bubu mengintip dari balik amplop krem dengan segel hati di bawah langit malam berbintang."
+               width="941" height="1671" loading="eager" fetchpriority="high">
+          <button class="letter-open-hitarea" id="openLetter" type="button"
+                  aria-haspopup="dialog" aria-controls="letterDialog" aria-label="Open My Letter">
+            <span class="visually-hidden">Open My Letter ♡</span>
+          </button>
+
+          <dialog class="letter-dialog letter-dialog-v2" id="letterDialog" aria-labelledby="dialogTitle">
+            <div class="letter-paper letter-paper-v2">
+              <div class="letter-washi-tape" aria-hidden="true"></div>
+              <button class="dialog-close" id="closeLetter" type="button" aria-label="Close letter">×</button>
+              <p class="letter-kicker">A LITTLE NOTE FROM YOUR BUBU</p>
+              <h3 id="dialogTitle">Happy Birthday, Dudu ♡</h3>
+              <div class="letter-copy-v2">
+                <p>Thank you for being you, sayang. Thank you for your love, patience, prayers, and all the little things you do to make me happy. I know it isn't always easy, and I hope you know I never take those efforts for granted.</p>
+                <p>Aku bersyukur banget Tuhan mempertemukan kita. From all the little things we share to the big dreams we're preparing, I'm so happy bisa jalanin hidup bareng kamu. Thank you udah selalu melibatkan aku dalam rencana masa depanmu dan ngajak aku bertumbuh bareng.</p>
+                <p>I pray this new chapter of your life brings you good health, wisdom, peace, and many answered prayers. Semoga Tuhan selalu jaga langkahmu, kuatkan kamu di setiap proses, dan penuhi hatimu dengan sukacita. I believe He has so many beautiful things prepared for us.</p>
+                <p>And soon, we'll get to build our own little home and share all the ordinary days, silly moments, and big adventures together. I can't wait for all of it, my love. ♡</p>
+              </div>
+              <span class="letter-heart-doodle" aria-hidden="true">♡</span>
+              <div class="letter-couple-wrap">
+                <img src="assets/scene-letter-page4.png" alt="Bubu dan Dudu saling berpelukan di balik amplop dengan segel hati." width="670" height="490" loading="lazy">
+              </div>
+              <p class="letter-sign-v2">I love you, always.<br><em>Your Bubu ♡</em></p>
+              <button class="letter-continue-button" id="continueAfterLetter" type="button">Continue to Our Next Chapter ♡</button>
+            </div>
+          </dialog>
+        </div>
       </section>
 
-      <!-- 5. Next chapter -->
+            <!-- 5. Next chapter -->
       <section class="screen" data-step="4" aria-labelledby="nextChapterTitle" hidden>
         <div class="eyebrow">ONE MORE BEAUTIFUL BEGINNING</div>
         <h2 id="nextChapterTitle">Our next <em>chapter.</em></h2>

@@ -28,12 +28,26 @@
     appShell.style.setProperty('--reasons-viewport-height', heightValue);
   }
 
+  function syncLetterViewport() {
+    const viewport = window.visualViewport;
+    const width = viewport && viewport.width ? viewport.width : window.innerWidth;
+    const height = viewport && viewport.height ? viewport.height : window.innerHeight;
+    const widthValue = `${Math.round(width * 100) / 100}px`;
+    const heightValue = `${Math.round(height * 100) / 100}px`;
+    document.documentElement.style.setProperty('--letter-viewport-width', widthValue);
+    document.documentElement.style.setProperty('--letter-viewport-height', heightValue);
+    appShell.style.setProperty('--letter-viewport-width', widthValue);
+    appShell.style.setProperty('--letter-viewport-height', heightValue);
+  }
+
   window.addEventListener('resize', () => {
     if (currentStep === 2) syncReasonsViewport();
+    if (currentStep === 3) syncLetterViewport();
   }, { passive: true });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', () => {
       if (currentStep === 2) syncReasonsViewport();
+      if (currentStep === 3) syncLetterViewport();
     }, { passive: true });
   }
 
@@ -58,9 +72,15 @@
     appShell.classList.toggle('wish-active', currentStep === 1);
     appShell.classList.toggle('reasons-active', currentStep === 2);
     document.documentElement.classList.toggle('reasons-fullscreen', currentStep === 2);
+    appShell.classList.toggle('letter-active', currentStep === 3);
+    document.documentElement.classList.toggle('letter-fullscreen', currentStep === 3);
     if (currentStep === 2) {
       syncReasonsViewport();
       requestAnimationFrame(syncReasonsViewport);
+    }
+    if (currentStep === 3) {
+      syncLetterViewport();
+      requestAnimationFrame(syncLetterViewport);
     }
     screens.forEach((screen, i) => {
       const active = i === currentStep;
@@ -475,6 +495,10 @@
   document.getElementById('closeLetter').addEventListener('click', () => letterDialog.close());
   letterDialog.addEventListener('click', event => {
     if (event.target === letterDialog) letterDialog.close();
+  });
+  document.getElementById('continueAfterLetter').addEventListener('click', () => {
+    if (letterDialog.open) letterDialog.close();
+    showStep(4);
   });
 
   // Countdown to the wedding date in Western Indonesia time.
